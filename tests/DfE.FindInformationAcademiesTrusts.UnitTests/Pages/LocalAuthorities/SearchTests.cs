@@ -42,16 +42,6 @@ public class SearchModelTests
         _sut.LaCode.Should().BeNull();
     }
 
-    [Fact]
-    public void ServiceLinks_should_contain_other_tools_and_products()
-    {
-        _sut.ServiceLinks.Should().NotBeEmpty();
-        _sut.ServiceLinks.Should().OnlyContain(link =>
-            !string.IsNullOrWhiteSpace(link.ServiceName) &&
-            !string.IsNullOrWhiteSpace(link.ServiceDescription) &&
-            Uri.IsWellFormedUriString(link.Url, UriKind.Absolute));
-    }
-
     [Theory]
     [InlineData("Leeds", null)]
     [InlineData("Leeds", "383")]

@@ -25,7 +25,7 @@
         Other tools and products (links open in a new tab)
       </h2>
         <div class="dfe-grid-container dfe-grid-container__fit">
-        @foreach (var serviceLink in Model.ServiceLinks)
+        @foreach (var serviceLink in ViewConstants.LocalAuthorityServiceLinks)
         {
             DisplayLinkInCard(serviceLink);
         }
