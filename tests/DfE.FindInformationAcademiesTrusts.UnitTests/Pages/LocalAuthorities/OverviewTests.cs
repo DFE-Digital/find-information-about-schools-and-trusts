@@ -16,6 +16,7 @@ public class OverviewModelTests
     private readonly IGetLocalAuthorities _mockGetLocalAuthorities = Substitute.For<IGetLocalAuthorities>();
     private readonly IGetEstablishmentsTemp _mockGetEstablishments = Substitute.For<IGetEstablishmentsTemp>();
     private readonly IAcademyService _mockAcademyService = Substitute.For<IAcademyService>();
+    private static readonly int[] ExpectedUrns = [1, 2];
     private readonly OverviewModel _sut;
 
     public OverviewModelTests()
@@ -70,7 +71,7 @@ public class OverviewModelTests
         await _sut.OnGetAsync();
 
         await _mockAcademyService.Received(1)
-            .GetRuralOrUrbanByUrnsAsync(Arg.Is<IReadOnlyCollection<int>>(u => u.OrderBy(x => x).SequenceEqual(new[] { 1, 2 })));
+            .GetRuralOrUrbanByUrnsAsync(Arg.Is<IReadOnlyCollection<int>>(u => u.OrderBy(x => x).SequenceEqual(ExpectedUrns)));
     }
 
     [Fact]

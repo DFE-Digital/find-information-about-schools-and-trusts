@@ -1,10 +1,10 @@
-@page "/localauthorities/contacts/edit"
+﻿@page "/localauthorities/contacts/edit"
 @using DfE.FindInformationAcademiesTrusts.Pages.Shared.Contact
 @model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.EditContactModel
 
 @{
   Layout = "_LaLayout";
-  ViewData["Title"] = $"Edit {Model.RoleName} details - {Model.LocalAuthority.Name}";
+  ViewData["Title"] = $"Edit {EditContactModel.RoleName} details - {Model.LocalAuthority.Name}";
   var cancelUrl = Url.Page("/LocalAuthorities/Contacts", new { laCode = Model.LocalAuthority.Code })!;
 }
 
@@ -13,7 +13,7 @@
     <form method="post">
       <fieldset class="govuk-fieldset">
         <legend class="govuk-!-padding-0">
-          <h2 class="govuk-heading-l">Edit @Model.RoleName details</h2>
+          <h2 class="govuk-heading-l">Edit @EditContactModel.RoleName details</h2>
         </legend>
         <div class="govuk-warning-text">
           <span class="govuk-warning-text__icon" aria-hidden="true">!</span>

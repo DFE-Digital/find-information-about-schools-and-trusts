@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Commands;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Queries;
 using DfE.FindInformationAcademiesTrusts.Domain.Enums;
@@ -35,7 +35,7 @@ public class EditContactModel(IGetLocalAuthorities getLocalAuthorities, IMediato
 
     public NameAndCodeDto LocalAuthority { get; private set; } = null!;
 
-    public string RoleName => Role.MapRoleToViewString();
+    public static string RoleName => Role.MapRoleToViewString();
     public string LaName => LocalAuthority?.Name ?? string.Empty;
     string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
     public string ActiveTab => "contacts";

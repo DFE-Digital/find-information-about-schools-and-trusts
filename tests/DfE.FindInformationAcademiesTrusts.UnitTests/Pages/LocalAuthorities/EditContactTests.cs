@@ -1,4 +1,4 @@
-using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Commands;
+﻿using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Commands;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Models;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Queries;
 using DfE.FindInformationAcademiesTrusts.Domain.Entities;
@@ -128,6 +128,6 @@ public class EditContactModelTests
         _sut.LaName.Should().Be("Leeds");
         ((ILocalAuthorityAreaModel)_sut).LaCode.Should().Be(LaCode.ToString());
         _sut.ActiveTab.Should().Be("contacts");
-        _sut.RoleName.Should().Be("Regions group local authority lead");
+        EditContactModel.RoleName.Should().Be("Regions group local authority lead");
     }
 }
