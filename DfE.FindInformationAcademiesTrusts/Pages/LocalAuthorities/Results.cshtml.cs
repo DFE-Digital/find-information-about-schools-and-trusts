@@ -1,4 +1,4 @@
-using DfE.FindInformationAcademiesTrusts.Data;
+﻿using DfE.FindInformationAcademiesTrusts.Data;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
@@ -44,7 +44,7 @@ public class ResultsModel : ContentPageModel, IPageSearchFormModel, IPaginationM
     {
         if (!string.IsNullOrWhiteSpace(LaCode))
         {
-            return RedirectToPage("/LocalAuthorities/Details", new { LaCode });
+            return RedirectToPage("/LocalAuthorities/Overview", new { LaCode });
         }
 
         if (PageNumber <= 0) return NotFound();
@@ -54,7 +54,7 @@ public class ResultsModel : ContentPageModel, IPageSearchFormModel, IPaginationM
 
         if (matches.Count == 1)
         {
-            return RedirectToPage("/LocalAuthorities/Details", new { LaCode = matches[0].Code });
+            return RedirectToPage("/LocalAuthorities/Overview", new { LaCode = matches[0].Code });
         }
 
         var pageCount = (int)Math.Ceiling(matches.Count / (double)PageSize);

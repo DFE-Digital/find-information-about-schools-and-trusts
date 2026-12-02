@@ -1,0 +1,24 @@
+@page "/localauthorities/contacts"
+@using DfE.FindInformationAcademiesTrusts.Domain.Enums
+@using DfE.FindInformationAcademiesTrusts.Extensions
+@model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.ContactsModel
+
+@{
+  Layout = "_LaLayout";
+  ViewData["Title"] = $"Contacts - {Model.LocalAuthority.Name}";
+}
+
+<div class="govuk-grid-row" data-testid="la-contacts-section">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m" data-testid="subpage-header">Contacts</h2>
+
+    <div class="govuk-summary-card" data-testid="contact-card-regions-group-la-lead">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title" data-testid="contact-card-title-regions-group-la-lead">
+          @SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString()
+        </h3>
+      </div>
+      <partial name="Contact/_DisplayContact" model="(Model.Contacts.RegionsGroupLocalAuthorityLead?.Name, Model.Contacts.RegionsGroupLocalAuthorityLead?.Email)"/>
+    </div>
+  </div>
+</div>

@@ -8,12 +8,21 @@
 @import "components/footer";
 @import "components/header";
 
+.govuk-service-navigation__list {
+  .govuk-service-navigation__link,
+  .govuk-service-navigation__active-fallback,
+  .govuk-service-navigation__item--active .govuk-service-navigation__link {
+    font-weight: 400;
+  }
+}
+
 .app-banner {
   @include govuk-responsive-padding(3, "top");
   @include govuk-responsive-padding(3, "bottom");
   background-color: #f4f8fb;
 
-  &.school {
+  &.school,
+  &.la {
     background-color: #f4f8fb;
   }
 
@@ -26,10 +35,23 @@
   }
 
   [data-testid="trust-name-heading"],
-  [data-testid="school-name-heading"] {
+  [data-testid="school-name-heading"],
+  [data-testid="la-name"] {
     display: inline-block;
     border-left: 6px solid;
     padding-left: 20px;
+  }
+
+  [data-testid="la-name"] {
+    border-left-color: #f5b800;
+  }
+
+  [data-testid="header-trust-link"] {
+    &:link,
+    &:visited,
+    &:hover {
+      color: #54319f;
+    }
   }
 
   [data-testid="trust-name-heading"] {

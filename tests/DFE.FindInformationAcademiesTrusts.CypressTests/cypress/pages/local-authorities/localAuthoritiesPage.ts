@@ -1,4 +1,4 @@
-import { AutocompleteHelper } from '../../support/autocompleteHelper';
+﻿import { AutocompleteHelper } from '../../support/autocompleteHelper';
 
 class LocalAuthoritiesPage {
 
@@ -75,7 +75,7 @@ class LocalAuthoritiesPage {
         this.elements.laSearchAutoComplete().should('be.visible');
         this.elements.autoCompleteFirstOption().should('be.visible').click();
         this.elements.mainLaSearchButton().click();
-        cy.url().should('include', '/localauthorities/details');
+        cy.url().should('include', '/localauthorities/overview');
 
         return this;
     }

@@ -74,4 +74,15 @@ public class GetEstablishmentsTemp(IDfeHttpClientFactoryTemp httpClientFactoryTe
 
         return result.Body;
     }
+    
+    public async Task<EstablishmentDto[]> GetEstablishmentsByLaCode(string laCode)
+    {
+        string path = $"/v4/establishments/trustReferenceNumber?trustReferenceNumber=tr01585";
+
+        ApiResponseTemp<EstablishmentDto[]> result = await httpClientServiceTemp.Get<EstablishmentDto[]>(_httpClient, path);
+
+        if (!result.Success) throw new ApiResponseTempException($"Request to Api failed | StatusCode - {result.StatusCode}");
+
+        return result.Body;
+    }
 }

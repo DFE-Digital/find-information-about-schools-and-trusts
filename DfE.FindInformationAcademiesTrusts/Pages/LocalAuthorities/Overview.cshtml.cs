@@ -1,0 +1,68 @@
+﻿using DfE.FindInformationAcademiesTrusts.HttpServices;
+using DfE.FindInformationAcademiesTrusts.Pages.Shared;
+using GovUK.Dfe.AcademiesApi.Client.Contracts;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities;
+
+public record LocalAuthoritySchool(
+    int Urn,
+    string Name,
+    string? Type,
+    string RuralOrUrban,
+    string? Phase,
+    string AgeRange,
+    int? Capacity,
+    int? Pupils)
+{
+    public decimal? PercentFull => Pupils is not null && Capacity is > 0
+        ? Math.Round((decimal)Pupils.Value / Capacity.Value * 100)
+        : null;
+}
+
+public class OverviewModel(IGetLocalAuthorities getLocalAuthorities, IGetEstablishmentsTemp getEstablishments)
+    : BasePageModel, ILocalAuthorityAreaModel
+{
+    public string LaName => LocalAuthority?.Name ?? string.Empty;
+    string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
+    public string ActiveTab => "schools";
+
+    public IReadOnlyList<LocalAuthoritySchool> Schools { get; private set; } = [];
+
+    [BindProperty(SupportsGet = true)] public string? LaCode { get; set; }
+
+    public NameAndCodeDto LocalAuthority { get; private set; } = null!;
+
+    public async Task<IActionResult> OnGetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(LaCode)) return NotFound();
+
+        var matches = await getLocalAuthorities.SearchLocalAuthorities(null, LaCode);
+        var match = matches.FirstOrDefault(la => la.Code == LaCode) ?? matches.FirstOrDefault();
+        if (match is null) return NotFound();
+
+        LocalAuthority = match;
+
+        var establishments = await getEstablishments.GetEstablishmentsByLaCode(LaCode);
+        Schools = establishments
+            .OrderBy(e => e.Name)
+            .Select(e => new LocalAuthoritySchool(
+                int.TryParse(e.Urn, out var urn) ? urn : 0,
+                e.Name,
+                e.EstablishmentType?.Name,
+                "Urban city and town",
+                e.PhaseOfEducation?.Name,
+                $"{e.StatutoryLowAge} to {e.StatutoryHighAge}",
+                int.TryParse(e.SchoolCapacity, out var capacity) ? capacity : null,
+                SumPupils(e.NoOfBoys?.ToString(), e.NoOfGirls?.ToString())))
+            .ToList();
+        return Page();
+    }
+
+    private static int? SumPupils(string? boys, string? girls)
+    {
+        var hasBoys = int.TryParse(boys, out var b);
+        var hasGirls = int.TryParse(girls, out var g);
+        return hasBoys || hasGirls ? b + g : null;
+    }
+}

@@ -1,4 +1,4 @@
-using DfE.FindInformationAcademiesTrusts.Data;
+﻿using DfE.FindInformationAcademiesTrusts.Data;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
@@ -95,7 +95,7 @@ public class ResultsModelTests
         var result = await _sut.OnGetAsync();
 
         var redirectResult = result.Should().BeOfType<RedirectToPageResult>().Subject;
-        redirectResult.PageName.Should().Be("/LocalAuthorities/Details");
+        redirectResult.PageName.Should().Be("/LocalAuthorities/Overview");
         redirectResult.RouteValues.Should().ContainKey("LaCode").WhoseValue.Should().Be("383");
         await _mockGetLocalAuthorities.DidNotReceiveWithAnyArgs().SearchLocalAuthorities(default, default);
     }
@@ -157,7 +157,7 @@ public class ResultsModelTests
         var result = await _sut.OnGetAsync();
 
         var redirectResult = result.Should().BeOfType<RedirectToPageResult>().Subject;
-        redirectResult.PageName.Should().Be("/LocalAuthorities/Details");
+        redirectResult.PageName.Should().Be("/LocalAuthorities/Overview");
         redirectResult.RouteValues.Should().ContainKey("LaCode").WhoseValue.Should().Be("383");
         await _mockGetLocalAuthorities.Received(1).SearchLocalAuthorities(name, code);
     }

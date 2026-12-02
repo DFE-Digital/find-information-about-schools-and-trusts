@@ -1,4 +1,4 @@
-using DfE.FindInformationAcademiesTrusts.HttpServices;
+﻿using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
 using Microsoft.AspNetCore.Mvc;
@@ -6,14 +6,14 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DfE.FindInformationAcademiesTrusts.UnitTests.Pages.LocalAuthorities;
 
-public class DetailsModelTests
+public class OverviewModelTests
 {
     private readonly IGetLocalAuthorities _mockGetLocalAuthorities = Substitute.For<IGetLocalAuthorities>();
-    private readonly DetailsModel _sut;
+    private readonly OverviewModel _sut;
 
-    public DetailsModelTests()
+    public OverviewModelTests()
     {
-        _sut = new DetailsModel(_mockGetLocalAuthorities);
+        _sut = new OverviewModel(_mockGetLocalAuthorities, Substitute.For<DfE.FindInformationAcademiesTrusts.HttpServices.IGetEstablishmentsTemp>());
     }
 
     [Fact]
