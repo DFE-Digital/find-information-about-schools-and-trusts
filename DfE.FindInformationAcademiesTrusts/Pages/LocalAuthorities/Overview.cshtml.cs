@@ -69,7 +69,7 @@ public class OverviewModel(
                 SumPupils(e.NoOfBoys?.ToString(), e.NoOfGirls?.ToString())))
             .ToList();
         var giasDataSource = await dataSourceService.GetAsync(Source.Gias);
-        DataSourcesPerPage.Add(new DataSourcePageListEntry("Schools the LA supports",
+        DataSourcesPerPage.Add(new DataSourcePageListEntry("School details and pupil numbers",
             [new DataSourceListEntry(giasDataSource)]));
 
         return Page();
