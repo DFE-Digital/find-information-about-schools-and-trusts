@@ -3,6 +3,7 @@ using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared.DataSource;
 using DfE.FindInformationAcademiesTrusts.Services.DataSource;
+using DfE.FindInformationAcademiesTrusts.Services.Academy;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,7 +13,7 @@ public record LocalAuthoritySchool(
     int Urn,
     string Name,
     string? Type,
-    string RuralOrUrban,
+    string? RuralOrUrban,
     string? Phase,
     string AgeRange,
     int? Capacity,
@@ -26,7 +27,8 @@ public record LocalAuthoritySchool(
 public class OverviewModel(
     IGetLocalAuthorities getLocalAuthorities,
     IGetEstablishmentsTemp getEstablishments,
-    IDataSourceService dataSourceService)
+    IDataSourceService dataSourceService,
+    IAcademyService academyService)
     : BasePageModel, ILocalAuthorityAreaModel
 {
     public List<DataSourcePageListEntry> DataSourcesPerPage { get; } = [];
@@ -52,13 +54,15 @@ public class OverviewModel(
         LocalAuthority = match;
 
         var establishments = await getEstablishments.GetEstablishmentsByLaCode(LaCode);
+        var urns = establishments.Select(e => int.TryParse(e.Urn, out var u) ? u : 0).ToList();
+        var ruralOrUrban = await academyService.GetRuralOrUrbanByUrnsAsync(urns);
         Schools = establishments
             .OrderBy(e => e.Name)
             .Select(e => new LocalAuthoritySchool(
                 int.TryParse(e.Urn, out var urn) ? urn : 0,
                 e.Name,
                 e.EstablishmentType?.Name,
-                "Urban city and town",
+                ruralOrUrban.GetValueOrDefault(int.TryParse(e.Urn, out var u) ? u : 0),
                 e.PhaseOfEducation?.Name,
                 $"{e.StatutoryLowAge} to {e.StatutoryHighAge}",
                 int.TryParse(e.SchoolCapacity, out var capacity) ? capacity : null,

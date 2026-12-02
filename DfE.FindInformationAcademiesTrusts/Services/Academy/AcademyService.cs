@@ -13,6 +13,7 @@ namespace DfE.FindInformationAcademiesTrusts.Services.Academy;
 public interface IAcademyService
 {
     Task<AcademyDetailsServiceModel[]> GetAcademiesInTrustDetailsAsync(string uid);
+    Task<Dictionary<int, string?>> GetRuralOrUrbanByUrnsAsync(IReadOnlyCollection<int> urns);
     Task<SchoolOfstedServiceModel[]> GetAcademiesInTrustOfstedAsync(string trustReferenceNumber);
     Task<AcademyPupilNumbersServiceModel[]> GetAcademiesInTrustPupilNumbersAsync(string referenceNumber);
     Task<AcademyFreeSchoolMealsServiceModel[]> GetAcademiesInTrustFreeSchoolMealsAsync(string referenceNumber);
@@ -37,6 +38,12 @@ public class AcademyService(
         return academies.Select(a =>
             new AcademyDetailsServiceModel(a.Urn, a.EstablishmentName, a.LocalAuthority, a.TypeOfEstablishment,
                 a.UrbanRural?.Replace("(England/Wales) ", ""), a.DateAcademyJoinedTrust)).ToArray();
+    }
+
+    public async Task<Dictionary<int, string?>> GetRuralOrUrbanByUrnsAsync(IReadOnlyCollection<int> urns)
+    {
+        var result = await academyRepository.GetUrbanRuralByUrnsAsync(urns);
+        return result.ToDictionary(r => r.Key, r => r.Value?.Replace("(England/Wales) ", ""));
     }
 
     public async Task<SchoolOfstedServiceModel[]> GetAcademiesInTrustOfstedAsync(string trustReferenceNumber)
