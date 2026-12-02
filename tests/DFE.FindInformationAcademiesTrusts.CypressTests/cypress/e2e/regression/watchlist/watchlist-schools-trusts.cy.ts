@@ -12,7 +12,7 @@ describe('User navigates to the FAST site and by default \'Trust and school\' ta
         it('user should be able to navigate to the Watchlist tab', () => {
             homePage
                 .verifyTrustAndSchoolTabIsDefault()
-                .verifyHeading('Find information about schools and trusts')
+                .verifyHeading('Find information about trusts and schools')
                 .clickWatchlistLink();
 
             watchlistPage
