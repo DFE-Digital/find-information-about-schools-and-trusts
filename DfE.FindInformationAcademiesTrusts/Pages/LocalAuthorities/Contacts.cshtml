@@ -8,6 +8,19 @@
   ViewData["Title"] = $"Contacts - {Model.LocalAuthority.Name}";
 }
 
+@if (!string.IsNullOrWhiteSpace(TempData["ContactUpdatedMessage"] as string))
+{
+  <div class="govuk-notification-banner govuk-notification-banner--success" role="alert"
+       aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+    <div class="govuk-notification-banner__header">
+      <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Success</h2>
+    </div>
+    <div class="govuk-notification-banner__content">
+      <h3 class="govuk-notification-banner__heading">@TempData["ContactUpdatedMessage"]</h3>
+    </div>
+  </div>
+}
+
 <div class="govuk-grid-row" data-testid="la-contacts-section">
   <div class="govuk-grid-column-two-thirds">
     <h2 class="govuk-heading-m" data-testid="subpage-header">Contacts</h2>
@@ -17,6 +30,9 @@
         <h3 class="govuk-summary-card__title" data-testid="contact-card-title-regions-group-la-lead">
           @SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString()
         </h3>
+        <div class="govuk-summary-card__actions">
+          <a class="govuk-link" asp-page="/LocalAuthorities/EditContact" asp-route-laCode="@Model.LocalAuthority.Code">Change<span class="govuk-visually-hidden"> details of this contact (@SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString())</span></a>
+        </div>
       </div>
       <partial name="Contact/_DisplayContact" model="(Model.Contacts.RegionsGroupLocalAuthorityLead?.Name, Model.Contacts.RegionsGroupLocalAuthorityLead?.Email)"/>
     </div>
