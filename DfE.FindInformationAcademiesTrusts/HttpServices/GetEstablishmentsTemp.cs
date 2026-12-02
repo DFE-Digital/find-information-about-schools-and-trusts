@@ -77,7 +77,7 @@ public class GetEstablishmentsTemp(IDfeHttpClientFactoryTemp httpClientFactoryTe
     
     public async Task<EstablishmentDto[]> GetEstablishmentsByLaCode(string laCode)
     {
-        string path = $"/v4/establishments/trustReferenceNumber?trustReferenceNumber=tr01585";
+        string path = $"/v4/establishments/localAuthority?LACode={laCode}";
 
         ApiResponseTemp<EstablishmentDto[]> result = await httpClientServiceTemp.Get<EstablishmentDto[]>(_httpClient, path);
 
