@@ -13,7 +13,7 @@ public class OverviewModelTests
 
     public OverviewModelTests()
     {
-        _sut = new OverviewModel(_mockGetLocalAuthorities, Substitute.For<DfE.FindInformationAcademiesTrusts.HttpServices.IGetEstablishmentsTemp>());
+        _sut = new OverviewModel(_mockGetLocalAuthorities, Substitute.For<DfE.FindInformationAcademiesTrusts.HttpServices.IGetEstablishmentsTemp>(), Substitute.For<DfE.FindInformationAcademiesTrusts.Services.DataSource.IDataSourceService>());
     }
 
     [Fact]

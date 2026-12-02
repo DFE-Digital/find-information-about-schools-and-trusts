@@ -1,5 +1,8 @@
-﻿using DfE.FindInformationAcademiesTrusts.HttpServices;
+﻿using DfE.FindInformationAcademiesTrusts.Data.Enums;
+using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
+using DfE.FindInformationAcademiesTrusts.Pages.Shared.DataSource;
+using DfE.FindInformationAcademiesTrusts.Services.DataSource;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,9 +23,14 @@ public record LocalAuthoritySchool(
         : null;
 }
 
-public class OverviewModel(IGetLocalAuthorities getLocalAuthorities, IGetEstablishmentsTemp getEstablishments)
+public class OverviewModel(
+    IGetLocalAuthorities getLocalAuthorities,
+    IGetEstablishmentsTemp getEstablishments,
+    IDataSourceService dataSourceService)
     : BasePageModel, ILocalAuthorityAreaModel
 {
+    public List<DataSourcePageListEntry> DataSourcesPerPage { get; } = [];
+
     public string LaName => LocalAuthority?.Name ?? string.Empty;
     string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
     public string ActiveTab => "schools";
@@ -56,6 +64,10 @@ public class OverviewModel(IGetLocalAuthorities getLocalAuthorities, IGetEstabli
                 int.TryParse(e.SchoolCapacity, out var capacity) ? capacity : null,
                 SumPupils(e.NoOfBoys?.ToString(), e.NoOfGirls?.ToString())))
             .ToList();
+        var giasDataSource = await dataSourceService.GetAsync(Source.Gias);
+        DataSourcesPerPage.Add(new DataSourcePageListEntry("Schools the LA supports",
+            [new DataSourceListEntry(giasDataSource)]));
+
         return Page();
     }
 
