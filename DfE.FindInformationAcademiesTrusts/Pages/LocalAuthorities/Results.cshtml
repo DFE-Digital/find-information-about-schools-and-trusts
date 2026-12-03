@@ -1,4 +1,4 @@
-@page "/localauthorities/results"
+﻿@page "/localauthorities/results"
 @model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.ResultsModel
 
 @{
@@ -26,7 +26,7 @@
                 @foreach (var result in Model.SearchResults)
                 {
                     <li class="govuk-!-margin-bottom-6" data-testid="search-result">
-                        <a asp-page="/LocalAuthorities/Details" asp-route-laCode="@result.Code" class="govuk-!-font-weight-bold govuk-link govuk-!-font-size-24" data-testid="la-name">@result.Name</a>
+                        <a asp-page="/LocalAuthorities/Overview" asp-route-laCode="@result.Code" class="govuk-!-font-weight-bold govuk-link govuk-!-font-size-24" data-testid="la-name">@result.Name</a>
                         <dl class="govuk-summary-list govuk-summary-list--no-border app-search-results-summary-list">
                             <div class="govuk-summary-list__row govuk-body app-search-results-summary-list__row">
                                 <dt class="govuk-summary-list__key app-search-results-summary-list__key app-search-results-summary-list__item">
