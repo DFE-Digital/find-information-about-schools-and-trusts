@@ -11,6 +11,8 @@ public interface IGetEstablishmentsTemp
     
     Task<EstablishmentDto[]> GetEstablishmentsByTrustReferenceNumber(string trustReferenceNumber);
 
+    Task<EstablishmentDto[]> GetEstablishmentsByLaCode(string laCode);
+
     Task<EstablishmentResponse> GetEstablishmentWithSenData(int urn);
 
     Task<List<EstablishmentDto>> GetEstablishmentsByUrns(List<int> urns);

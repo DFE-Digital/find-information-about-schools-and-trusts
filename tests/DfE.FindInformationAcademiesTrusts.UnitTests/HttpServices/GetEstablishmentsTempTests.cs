@@ -299,6 +299,67 @@ public class GetEstablishmentsTempTests
     }
 
     [Fact]
+    public async Task GetEstablishmentsByLaCode_ReturnsResults_WhenApiCallIsSuccessful()
+    {
+        // Arrange
+        EstablishmentDto[] expectedResponse =
+        [
+            new() { Urn = "123456", Name = "Test School" },
+            new() { Urn = "654321", Name = "Other School" }
+        ];
+
+        _httpClientServiceMock
+            .Setup(x => x.Get<EstablishmentDto[]>(It.IsAny<HttpClient>(), It.IsAny<string>()))
+            .ReturnsAsync(new ApiResponseTemp<EstablishmentDto[]>(HttpStatusCode.OK, expectedResponse));
+
+        var service = CreateSut();
+
+        // Act
+        var result = await service.GetEstablishmentsByLaCode("343");
+
+        // Assert
+        Assert.Same(expectedResponse, result);
+    }
+
+    [Fact]
+    public async Task GetEstablishmentsByLaCode_ThrowsApiResponseTempException_WhenApiReturnsError()
+    {
+        // Arrange
+        _httpClientServiceMock
+            .Setup(x => x.Get<EstablishmentDto[]>(It.IsAny<HttpClient>(), It.IsAny<string>()))
+            .ReturnsAsync(new ApiResponseTemp<EstablishmentDto[]>(HttpStatusCode.InternalServerError, null!));
+
+        var service = CreateSut();
+
+        // Act & Assert
+        var exception =
+            await Assert.ThrowsAsync<ApiResponseTempException>(() => service.GetEstablishmentsByLaCode("343"));
+
+        Assert.Contains("InternalServerError", exception.Message);
+    }
+
+    [Fact]
+    public async Task GetEstablishmentsByLaCode_CallsApiWithCorrectPath()
+    {
+        // Arrange
+        var laCode = "343";
+        string? capturedPath = null;
+
+        _httpClientServiceMock
+            .Setup(x => x.Get<EstablishmentDto[]>(It.IsAny<HttpClient>(), It.IsAny<string>()))
+            .Callback<HttpClient, string>((_, path) => capturedPath = path)
+            .ReturnsAsync(new ApiResponseTemp<EstablishmentDto[]>(HttpStatusCode.OK, []));
+
+        var service = CreateSut();
+
+        // Act
+        await service.GetEstablishmentsByLaCode(laCode);
+
+        // Assert
+        Assert.Equal($"/v4/establishments/localAuthority?LACode={laCode}", capturedPath);
+    }
+
+    [Fact]
     public async Task GetEstablishmentsByUrns_ReturnsResults_WhenApiCallIsSuccessful()
     {
         // Arrange

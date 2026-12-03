@@ -1,0 +1,38 @@
+using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Models;
+using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Queries;
+using DfE.FindInformationAcademiesTrusts.HttpServices;
+using DfE.FindInformationAcademiesTrusts.Pages.Shared;
+using GovUK.Dfe.AcademiesApi.Client.Contracts;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities;
+
+public class ContactsModel(IGetLocalAuthorities getLocalAuthorities, IMediator mediator)
+    : BasePageModel, ILocalAuthorityAreaModel
+{
+    public SchoolDfeContacts Contacts { get; private set; } = new(null, null, null);
+
+    public string LaName => LocalAuthority?.Name ?? string.Empty;
+    string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
+    public string ActiveTab => "contacts";
+
+    [BindProperty(SupportsGet = true)] public string? LaCode { get; set; }
+
+    public NameAndCodeDto LocalAuthority { get; private set; } = null!;
+
+    public async Task<IActionResult> OnGetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(LaCode)) return NotFound();
+
+        var matches = await getLocalAuthorities.SearchLocalAuthorities(null, LaCode);
+        var match = matches.FirstOrDefault(la => la.Code == LaCode) ?? matches.FirstOrDefault();
+        if (match is null) return NotFound();
+
+        LocalAuthority = match;
+
+        var laCode = int.TryParse(match.Code, out var parsed) ? parsed : 0;
+        Contacts = await mediator.Send(new GetSchoolDfeContactsQuery(laCode, null));
+        return Page();
+    }
+}

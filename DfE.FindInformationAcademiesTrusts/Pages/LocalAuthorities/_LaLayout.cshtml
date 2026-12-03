@@ -1,0 +1,44 @@
+@using DfE.FindInformationAcademiesTrusts.Pages.Shared.NavMenu
+@model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.ILocalAuthorityAreaModel
+@{
+  Layout = "_Layout";
+  var laName = Model.LaName;
+  var laCode = Model.LaCode;
+  var activeTab = Model.ActiveTab;
+  var routeData = new Dictionary<string, string> { ["laCode"] = laCode };
+  NavLink[] subNavLinks =
+  [
+    new(activeTab == "schools", null, "Schools the LA supports", "/LocalAuthorities/Overview", "la-schools-tab", routeData),
+    new(activeTab == "contacts", null, "Contacts", "/LocalAuthorities/Contacts", "la-contacts-tab", routeData)
+  ];
+}
+
+<aside class="app-banner" data-testid="app-la-header">
+  <div class="dfe-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
+        <nav class="govuk-breadcrumbs govuk-!-margin-0" aria-label="Breadcrumb">
+          <ol class="govuk-breadcrumbs__list">
+            <li class="govuk-breadcrumbs__list-item" data-testid="breadcrumb-home-link">
+              <a class="govuk-breadcrumbs__link" asp-page="/Index">Home</a>
+            </li>
+            <li class="govuk-breadcrumbs__list-item" data-testid="breadcrumb-la-name">
+              <a class="govuk-breadcrumbs__link" asp-page="/LocalAuthorities/Overview" asp-route-laCode="@laCode">@laName</a>
+            </li>
+            <li class="govuk-breadcrumbs__list-item" data-testid="breadcrumb-page-name">Schools</li>
+          </ol>
+        </nav>
+        <h1 class="govuk-heading-l app-banner--heading govuk-!-margin-top-3 govuk-!-margin-bottom-3"
+            data-testid="la-name">@laName</h1>
+        <p class="govuk-body app-banner--body govuk-!-margin-bottom-0">Local authority</p>
+      </div>
+    </div>
+  </div>
+</aside>
+<partial name="Shared/NavMenu/_ServiceNav" model="subNavLinks" />
+
+<main id="main-content" class="govuk-main-wrapper govuk-!-padding-top-6">
+  <div class="dfe-width-container">
+    @RenderBody()
+  </div>
+</main>

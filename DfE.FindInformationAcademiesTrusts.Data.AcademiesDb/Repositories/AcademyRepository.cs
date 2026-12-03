@@ -28,6 +28,13 @@ public class AcademyRepository(IAcademiesDbContext academiesDbContext, IGetEstab
             .ToArrayAsync();
     }
     
+    public async Task<Dictionary<int, string?>> GetUrbanRuralByUrnsAsync(IReadOnlyCollection<int> urns)
+    {
+        return await academiesDbContext.GiasEstablishments
+            .Where(e => urns.Contains(e.Urn))
+            .ToDictionaryAsync(e => e.Urn, e => e.UrbanRuralName);
+    }
+
     public async Task<AcademyPupilNumbers[]> GetAcademiesInTrustPupilNumbersByTrnAsync(string referenceNumber)
     {
         var details = await getEstablishments.GetEstablishmentsByTrustReferenceNumber(referenceNumber);

@@ -15,7 +15,7 @@
             <li
               class="govuk-service-navigation__item @(link.LinkIsActive ? "govuk-service-navigation__item--active" : "")"
               data-testid="@link.TestId">
-              <a class="govuk-service-navigation__link govuk-!-font-weight-bold"
+              <a class="govuk-service-navigation__link"
                  asp-page="@link.AspPage"
                  asp-all-route-data="@link.AspAllRouteData">
                 <span class="govuk-visually-hidden">@link.VisuallyHiddenLinkText </span>
