@@ -11,21 +11,21 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DfE.FindInformationAcademiesTrusts.UnitTests.Pages.LocalAuthorities;
 
-public class OverviewModelTests
+public class SchoolsModelTests
 {
     private readonly IGetLocalAuthorities _mockGetLocalAuthorities = Substitute.For<IGetLocalAuthorities>();
     private readonly IGetEstablishmentsTemp _mockGetEstablishments = Substitute.For<IGetEstablishmentsTemp>();
     private readonly IAcademyService _mockAcademyService = Substitute.For<IAcademyService>();
     private static readonly int[] ExpectedUrns = [1, 2];
-    private readonly OverviewModel _sut;
+    private readonly SchoolsModel _sut;
 
-    public OverviewModelTests()
+    public SchoolsModelTests()
     {
         _mockGetEstablishments.GetEstablishmentsByLaCode(Arg.Any<string>()).Returns([]);
         _mockAcademyService.GetRuralOrUrbanByUrnsAsync(Arg.Any<IReadOnlyCollection<int>>())
             .Returns(new Dictionary<int, string?>());
 
-        _sut = new OverviewModel(_mockGetLocalAuthorities, _mockGetEstablishments,
+        _sut = new SchoolsModel(_mockGetLocalAuthorities, _mockGetEstablishments,
             Mocks.MockDataSourceService.CreateSubstitute(), _mockAcademyService);
     }
 
@@ -95,9 +95,13 @@ public class OverviewModelTests
         await _sut.OnGetAsync();
 
         _sut.DataSourcesPerPage.Should().BeEquivalentTo([
-            new DataSourcePageListEntry("School details and pupil numbers",
+            new DataSourcePageListEntry("Local authority details",
+                [new DataSourceListEntry(Mocks.MockDataSourceService.Gias)]),
+            new DataSourcePageListEntry("Local authority summary",
+                [new DataSourceListEntry(Mocks.MockDataSourceService.Gias)]),
+            new DataSourcePageListEntry("Reference numbers",
                 [new DataSourceListEntry(Mocks.MockDataSourceService.Gias)])
-        ]);
+        ], options => options.WithStrictOrdering());
     }
 
     [Fact]
