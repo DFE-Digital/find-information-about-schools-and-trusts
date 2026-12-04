@@ -1,4 +1,5 @@
 @page "/localauthorities/contacts"
+@using Dfe.FindInformationAcademiesTrusts.Models
 @using DfE.FindInformationAcademiesTrusts.Domain.Enums
 @using DfE.FindInformationAcademiesTrusts.Extensions
 @model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.ContactsModel
@@ -31,10 +32,13 @@
           @SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString()
         </h3>
         <div class="govuk-summary-card__actions">
-          <a class="govuk-link" asp-page="/LocalAuthorities/EditContact" asp-route-laCode="@Model.LocalAuthority.Code">Change<span class="govuk-visually-hidden"> details of this contact (@SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString())</span></a>
+          <a class="govuk-link" asp-page="@Links.LocalAuthorities.EditLocalAuthorityContact.Page" asp-route-laCode="@Model.LocalAuthority.Code">Change<span class="govuk-visually-hidden"> details of this contact (@SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString())</span></a>
         </div>
       </div>
+
       <partial name="Contact/_DisplayContact" model="(Model.Contacts.RegionsGroupLocalAuthorityLead?.Name, Model.Contacts.RegionsGroupLocalAuthorityLead?.Email)"/>
     </div>
   </div>
 </div>
+
+<partial name="Shared/DataSource/_SourceList" model="@Model.DataSourcesPerPage" />

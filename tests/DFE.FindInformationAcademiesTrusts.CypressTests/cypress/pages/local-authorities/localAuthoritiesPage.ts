@@ -75,7 +75,7 @@ class LocalAuthoritiesPage {
         this.elements.laSearchAutoComplete().should('be.visible');
         this.elements.autoCompleteFirstOption().should('be.visible').click();
         this.elements.mainLaSearchButton().click();
-        cy.url().should('include', '/localauthorities/overview');
+        cy.url().should('include', '/localauthorities/schools');
 
         return this;
     }
