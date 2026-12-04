@@ -1,5 +1,6 @@
 using DfE.FindInformationAcademiesTrusts.Data;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
+using Dfe.FindInformationAcademiesTrusts.Models;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,7 +25,7 @@ public class SearchModel : BasePageModel, IPageSearchFormModel
 
     public IActionResult OnPost()
     {
-        return RedirectToPage("/LocalAuthorities/Results", new { KeyWords, LaCode });
+        return RedirectToPage(Links.LocalAuthorities.LocalAuthoritiesResults.Page, new { KeyWords, LaCode });
     }
 
     public async Task<IActionResult> OnGetPopulateAutocompleteAsync(string? keywords)

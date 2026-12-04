@@ -6,6 +6,7 @@ using DfE.FindInformationAcademiesTrusts.Extensions;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
 using DfE.FindInformationAcademiesTrusts.Validation;
+using Dfe.FindInformationAcademiesTrusts.Models;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -58,7 +59,7 @@ public class EditContactModel(IGetLocalAuthorities getLocalAuthorities, IMediato
         var result = await mediator.Send(new UpdateSchoolContactCommand(ParsedLaCode, Role, Name, Email));
         ContactUpdatedMessage = result.ToMessage(RoleName);
 
-        return RedirectToPage("/LocalAuthorities/Contacts", new { LaCode = LocalAuthority.Code });
+        return RedirectToPage(Links.LocalAuthorities.LocalAuthorityContacts.Page, new { LaCode = LocalAuthority.Code });
     }
 
     private int ParsedLaCode => int.TryParse(LocalAuthority.Code, out var code) ? code : 0;

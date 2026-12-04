@@ -178,6 +178,21 @@ namespace DfE.FindInformationAcademiesTrusts.UnitTests.Models
             Assert.Equal("Back", linkItem.BackText);
         }
 
+        [Theory]
+        [InlineData("/LocalAuthorities/Results")]
+        [InlineData("/LocalAuthorities/Schools")]
+        [InlineData("/LocalAuthorities/PupilNumbers")]
+        [InlineData("/LocalAuthorities/Contacts")]
+        [InlineData("/LocalAuthorities/EditContact")]
+        public void LocalAuthorities_Items_ShouldHaveCorrectValues(string expectedPage)
+        {
+            var foundItem = LinkItemsIn(typeof(LocalAuthorities)).FirstOrDefault(item => item.Page == expectedPage);
+
+            Assert.NotNull(foundItem);
+            Assert.Equal(expectedPage, foundItem.Page);
+            Assert.Equal("Back", foundItem.BackText);
+        }
+
         [Fact]
         public void NestedLinkItems_ShouldBeRegistered()
         {
@@ -185,6 +200,7 @@ namespace DfE.FindInformationAcademiesTrusts.UnitTests.Models
             var nestedItems = LinkItemsIn(typeof(Watchlist))
                 .Concat(LinkItemsIn(typeof(Schools)))
                 .Concat(LinkItemsIn(typeof(Trusts)))
+                .Concat(LinkItemsIn(typeof(LocalAuthorities)))
                 .ToList();
 
             var registered = RegisteredLinks();
@@ -200,6 +216,7 @@ namespace DfE.FindInformationAcademiesTrusts.UnitTests.Models
             var pages = LinkItemsIn(typeof(Watchlist))
                 .Concat(LinkItemsIn(typeof(Schools)))
                 .Concat(LinkItemsIn(typeof(Trusts)))
+                .Concat(LinkItemsIn(typeof(LocalAuthorities)))
                 .Select(item => item.Page)
                 .ToList();
 

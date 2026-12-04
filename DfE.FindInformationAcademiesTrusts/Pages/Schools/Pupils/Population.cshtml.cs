@@ -45,7 +45,7 @@ public class PopulationModel(
 }
 
 public record PopulationDataViewModel(
-    CensusYear Year,
+    string Year,
     string NumberOfPupilsOnRoleDisplay,
     string NumberOfPupilsOnRoleSort,
     string EligiblePupilsWithEhcPlanDisplay,
@@ -61,7 +61,7 @@ public record PopulationDataViewModel(
     public static PopulationDataViewModel FromSchoolPopulation(CensusYear censusYear, SchoolPopulation schoolPopulation)
     {
         return new PopulationDataViewModel(
-            censusYear,
+            $"{censusYear.Value - 1}/{censusYear.Value % 100:D2}",
             schoolPopulation.PupilsOnRoll.DisplayValue(),
             schoolPopulation.PupilsOnRoll.SortValue(),
             schoolPopulation.PupilsWithEhcPlan

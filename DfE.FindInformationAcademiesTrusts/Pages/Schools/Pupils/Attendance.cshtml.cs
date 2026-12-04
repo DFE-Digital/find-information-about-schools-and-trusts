@@ -45,7 +45,7 @@ public class AttendanceModel(
 }
 
 public record AttendanceDataViewModel(
-    CensusYear Year,
+    string Year,
     string PercentageOfOverallAbsenceDisplay,
     string PercentageOfOverallAbsenceSort,
     string PercentageOfEnrolmentsWhoArePersistentAbsenteesDisplay,
@@ -55,7 +55,7 @@ public record AttendanceDataViewModel(
     public static AttendanceDataViewModel FromAttendance(CensusYear censusYear, Attendance attendance)
     {
         return new AttendanceDataViewModel(
-            censusYear,
+            $"{censusYear.Value - 1}/{censusYear.Value % 100:D2}",
             attendance.OverallAbsencePercentage.Compute(percentage => $"{percentage}%").DisplayValue(),
             attendance.OverallAbsencePercentage.SortValue(),
             attendance.EnrolmentsWhoArePersistentAbsenteesPercentage.Compute(percentage => $"{percentage}%").DisplayValue(),

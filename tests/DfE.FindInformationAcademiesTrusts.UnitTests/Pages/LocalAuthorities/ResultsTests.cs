@@ -95,7 +95,7 @@ public class ResultsModelTests
         var result = await _sut.OnGetAsync();
 
         var redirectResult = result.Should().BeOfType<RedirectToPageResult>().Subject;
-        redirectResult.PageName.Should().Be("/LocalAuthorities/Overview");
+        redirectResult.PageName.Should().Be("/LocalAuthorities/Schools");
         redirectResult.RouteValues.Should().ContainKey("LaCode").WhoseValue.Should().Be("383");
         await _mockGetLocalAuthorities.DidNotReceiveWithAnyArgs().SearchLocalAuthorities(default, default);
     }
@@ -157,7 +157,7 @@ public class ResultsModelTests
         var result = await _sut.OnGetAsync();
 
         var redirectResult = result.Should().BeOfType<RedirectToPageResult>().Subject;
-        redirectResult.PageName.Should().Be("/LocalAuthorities/Overview");
+        redirectResult.PageName.Should().Be("/LocalAuthorities/Schools");
         redirectResult.RouteValues.Should().ContainKey("LaCode").WhoseValue.Should().Be("383");
         await _mockGetLocalAuthorities.Received(1).SearchLocalAuthorities(name, code);
     }

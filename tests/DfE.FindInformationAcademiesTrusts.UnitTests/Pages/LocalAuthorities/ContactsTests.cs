@@ -1,9 +1,12 @@
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Models;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Queries;
+using DfE.FindInformationAcademiesTrusts.Data.Enums;
 using DfE.FindInformationAcademiesTrusts.Domain.Entities;
 using DfE.FindInformationAcademiesTrusts.Domain.Enums;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities;
+using DfE.FindInformationAcademiesTrusts.Pages.Shared.DataSource;
+using DfE.FindInformationAcademiesTrusts.Services.DataSource;
 using GovUK.Dfe.AcademiesApi.Client.Contracts;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -110,6 +113,20 @@ public class ContactsModelTests
         await _sut.OnGetAsync();
 
         _sut.Contacts.Should().Be(_contacts);
+    }
+
+    [Fact]
+    public async Task OnGetAsync_sets_data_source_for_dfe_contact()
+    {
+        await _sut.OnGetAsync();
+
+        _sut.DataSourcesPerPage.Should().BeEquivalentTo([
+            new DataSourcePageListEntry("In DfE", [
+                new DataSourceListEntry(
+                    new DataSourceServiceModel(Source.FiatDb, LastModified, null, LastModifiedBy),
+                    "Regions group LA lead")
+            ])
+        ]);
     }
 
     [Fact]
