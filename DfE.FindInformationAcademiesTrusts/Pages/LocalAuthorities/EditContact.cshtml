@@ -1,11 +1,12 @@
 ﻿@page "/localauthorities/contacts/edit"
+@using Dfe.FindInformationAcademiesTrusts.Models
 @using DfE.FindInformationAcademiesTrusts.Pages.Shared.Contact
 @model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.EditContactModel
 
 @{
   Layout = "_LaLayout";
   ViewData["Title"] = $"Edit {EditContactModel.RoleName} details - {Model.LocalAuthority.Name}";
-  var cancelUrl = Url.Page("/LocalAuthorities/Contacts", new { laCode = Model.LocalAuthority.Code })!;
+  var cancelUrl = Url.Page(Links.LocalAuthorities.LocalAuthorityContacts.Page, new { laCode = Model.LocalAuthority.Code })!;
 }
 
 <div class="govuk-grid-row">
