@@ -74,7 +74,7 @@ public class EditContactModel(IGetLocalAuthorities getLocalAuthorities, IGetEsta
         if (match is null) return false;
 
         LocalAuthority = match;
-        SchoolCount = (await getEstablishments.GetEstablishmentsByLaCode(LaCode)).Count();
+        SchoolCount = (await getEstablishments.GetEstablishmentsByLaCode(LaCode)).Length;
         return true;
     }
 }

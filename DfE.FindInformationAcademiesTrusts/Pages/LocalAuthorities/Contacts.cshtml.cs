@@ -35,7 +35,7 @@ public class ContactsModel(IGetLocalAuthorities getLocalAuthorities, IGetEstabli
         if (match is null) return NotFound();
 
         LocalAuthority = match;
-        SchoolCount = (await getEstablishments.GetEstablishmentsByLaCode(LaCode)).Count();
+        SchoolCount = (await getEstablishments.GetEstablishmentsByLaCode(LaCode)).Length;
 
         var laCode = int.TryParse(match.Code, out var parsed) ? parsed : 0;
         Contacts = await mediator.Send(new GetSchoolDfeContactsQuery(laCode, null));
