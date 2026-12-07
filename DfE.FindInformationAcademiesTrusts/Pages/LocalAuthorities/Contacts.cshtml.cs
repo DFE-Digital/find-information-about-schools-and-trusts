@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities;
 
-public class ContactsModel(IGetLocalAuthorities getLocalAuthorities, IMediator mediator)
+public class ContactsModel(IGetLocalAuthorities getLocalAuthorities, IGetEstablishmentsTemp getEstablishments, IMediator mediator)
     : BasePageModel, ILocalAuthorityAreaModel
 {
     public SchoolDfeContacts Contacts { get; private set; } = new(null, null, null);
@@ -20,6 +20,7 @@ public class ContactsModel(IGetLocalAuthorities getLocalAuthorities, IMediator m
     public string LaName => LocalAuthority?.Name ?? string.Empty;
     string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
     public string ActiveTab => "contacts";
+    public int SchoolCount { get; private set; }
 
     [BindProperty(SupportsGet = true)] public string? LaCode { get; set; }
 
@@ -34,6 +35,7 @@ public class ContactsModel(IGetLocalAuthorities getLocalAuthorities, IMediator m
         if (match is null) return NotFound();
 
         LocalAuthority = match;
+        SchoolCount = (await getEstablishments.GetEstablishmentsByLaCode(LaCode)).Count();
 
         var laCode = int.TryParse(match.Code, out var parsed) ? parsed : 0;
         Contacts = await mediator.Send(new GetSchoolDfeContactsQuery(laCode, null));
