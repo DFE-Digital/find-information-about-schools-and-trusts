@@ -1,4 +1,4 @@
-﻿using DfE.FindInformationAcademiesTrusts.Data.Enums;
+using DfE.FindInformationAcademiesTrusts.Data.Enums;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared.DataSource;
@@ -36,6 +36,7 @@ public class SchoolsModel(
     public string LaName => LocalAuthority?.Name ?? string.Empty;
     string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
     public string ActiveTab => "schools";
+    int ILocalAuthorityAreaModel.SchoolCount => Schools.Count;
 
     public IReadOnlyList<LocalAuthoritySchool> Schools { get; private set; } = [];
 

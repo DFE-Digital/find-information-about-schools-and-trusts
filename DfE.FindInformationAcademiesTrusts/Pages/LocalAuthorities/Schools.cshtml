@@ -42,7 +42,7 @@
                 </td>
                 <td class="govuk-body govuk-table__cell" data-testid="urn">@school.Urn</td>
                 <td class="govuk-body govuk-table__cell" data-testid="type">@school.Type</td>
-                <td class="govuk-body govuk-table__cell" data-testid="urban-or-rural">@school.RuralOrUrban</td>
+                <td class="govuk-body govuk-table__cell" data-testid="urban-or-rural">@(string.IsNullOrWhiteSpace(school.RuralOrUrban) ? "No data" : school.RuralOrUrban)</td>
               </tr>
             }
             </tbody>

@@ -5,4 +5,5 @@ public interface ILocalAuthorityAreaModel
     string LaName { get; }
     string LaCode { get; }
     string ActiveTab { get; }
+    int SchoolCount { get; }
 }

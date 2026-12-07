@@ -10,7 +10,7 @@
   var routeData = new Dictionary<string, string> { ["laCode"] = laCode };
   NavLink[] subNavLinks =
   [
-    new(activeTab == "schools", null, "Schools the LA supports", Links.LocalAuthorities.LocalAuthoritySchools.Page, "la-schools-tab", routeData),
+    new(activeTab == "schools", null, $"Schools the LA supports ({Model.SchoolCount})", Links.LocalAuthorities.LocalAuthoritySchools.Page, "la-schools-tab", routeData),
     new(activeTab == "contacts", null, "Contacts", Links.LocalAuthorities.LocalAuthorityContacts.Page, "la-contacts-tab", routeData)
   ];
 }

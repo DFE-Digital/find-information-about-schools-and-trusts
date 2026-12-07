@@ -17,6 +17,7 @@ namespace DfE.FindInformationAcademiesTrusts.UnitTests.Pages.LocalAuthorities;
 public class ContactsModelTests
 {
     private readonly IGetLocalAuthorities _mockGetLocalAuthorities = Substitute.For<IGetLocalAuthorities>();
+    private readonly IGetEstablishmentsTemp _mockGetEstablishments = Substitute.For<IGetEstablishmentsTemp>();
     private readonly IMediator _mockMediator = Substitute.For<IMediator>();
     private readonly ContactsModel _sut;
     private const int LaCode = 383;
@@ -41,7 +42,7 @@ public class ContactsModelTests
             .Returns(new List<NameAndCodeDto> { _authority });
         _mockMediator.Send(Arg.Any<GetSchoolDfeContactsQuery>()).Returns(_contacts);
 
-        _sut = new ContactsModel(_mockGetLocalAuthorities, _mockMediator) { LaCode = LaCode.ToString() };
+        _sut = new ContactsModel(_mockGetLocalAuthorities, _mockGetEstablishments, _mockMediator) { LaCode = LaCode.ToString() };
     }
 
     [Theory]
