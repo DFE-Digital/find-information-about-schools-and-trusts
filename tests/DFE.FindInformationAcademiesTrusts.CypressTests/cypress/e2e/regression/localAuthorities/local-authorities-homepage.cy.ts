@@ -28,8 +28,8 @@ describe('User navigates to the Local authorities tab ', () => {
     it('displays an enabled search button', () => {
         cy.contains('Search for a local authority').should('be.visible');
         localAuthoritiesPage
-          .assertSearchInputVisible()
-        
+            .assertSearchInputVisible()
+
     });
 
     it('displays the other tools and products links', () => {
