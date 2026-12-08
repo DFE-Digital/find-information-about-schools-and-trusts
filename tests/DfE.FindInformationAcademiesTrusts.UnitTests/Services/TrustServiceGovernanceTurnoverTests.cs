@@ -11,7 +11,6 @@ public class TrustServiceGovernanceTurnoverTests
     private readonly TrustService _sut;
     private readonly IAcademyRepository _mockAcademyRepository = Substitute.For<IAcademyRepository>();
     private readonly ITrustRepository _mockTrustRepository = Substitute.For<ITrustRepository>();
-    private readonly ITrustPupilService _mockTrustPupilService = Substitute.For<ITrustPupilService>();
     private readonly IDateTimeProvider _mockDateTimeProvider = Substitute.For<IDateTimeProvider>();
 
     private readonly MockMemoryCache _mockMemoryCache = new();
@@ -21,7 +20,6 @@ public class TrustServiceGovernanceTurnoverTests
         _sut = new TrustService(_mockAcademyRepository,
             _mockTrustRepository,
             Substitute.For<ITrustGovernanceProvider>(),
-            _mockTrustPupilService,
             _mockMemoryCache.Object,
             _mockDateTimeProvider,
             Substitute.For<ITrustOverviewProvider>());
