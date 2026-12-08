@@ -45,7 +45,9 @@ public class AcademyRepository(IAcademiesDbContext academiesDbContext, IGetEstab
                 e.Name,
                 e.PhaseOfEducation.Name,
                 new AgeRange(e.StatutoryLowAge, e.StatutoryHighAge),
-                e.NoOfBoys.ParseAsNullableInt() + e.NoOfGirls.ParseAsNullableInt(),
+                e.NoOfBoys.ParseAsNullableInt() is { } boys
+                    ? boys + (e.NoOfGirls.ParseAsNullableInt() ?? 0)
+                    : e.NoOfGirls.ParseAsNullableInt(),
                 e.SchoolCapacity.ParseAsNullableInt()))
             .ToArray();
     }
