@@ -8,7 +8,7 @@
 @{
   Layout = "_LaLayout";
   NavLink[] contactsSubNav = [new(true, null, "In DfE", Links.LocalAuthorities.LocalAuthorityContacts.Page, "contacts-in-dfe-tab", new Dictionary<string, string> { ["laCode"] = Model.LocalAuthority.Code ?? string.Empty })];
-  ViewData["Title"] = $"Contacts - {Model.LocalAuthority.Name}";
+  ViewData["Title"] = $"In Dfe -Contacts - {Model.LocalAuthority.Name}";
 }
 
 @if (!string.IsNullOrWhiteSpace(TempData["ContactUpdatedMessage"] as string))
