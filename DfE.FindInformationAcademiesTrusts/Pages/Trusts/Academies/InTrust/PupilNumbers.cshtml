@@ -39,7 +39,7 @@
         <td class="govuk-body govuk-table__cell" data-sort-value="@academy.NumberOfPupils"
             data-testid="pupil-numbers">@academy.NumberOfPupils.DisplayValue()</td>
         <td class="govuk-body govuk-table__cell" data-sort-value="@academy.SchoolCapacity"
-            data-testid="pupil-capacity">@academy.SchoolCapacity?.ToString("N0")</td>
+            data-testid="pupil-capacity">@(academy.SchoolCapacity.HasValue ? academy.SchoolCapacity.Value.ToString("N0") : "Not available")</td>
         <td class="govuk-body govuk-table__cell" data-sort-value="@academy.PercentageFull"
             data-testid="percentage-full">@academy.PercentageFull.DisplayPercentage()</td>
       </tr>

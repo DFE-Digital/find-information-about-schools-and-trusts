@@ -26,7 +26,6 @@ public interface IAcademyService
 public class AcademyService(
     IAcademyRepository academyRepository,
     IPipelineEstablishmentRepository pipelineEstablishmentRepository,
-    ITrustPupilService trustPupilService,
     IFreeSchoolMealsAverageProvider freeSchoolMealsAverageProvider,
     IOfstedHelperService ofstedHelperService): IAcademyService
 {
@@ -58,18 +57,13 @@ public class AcademyService(
     public async Task<AcademyPupilNumbersServiceModel[]> GetAcademiesInTrustPupilNumbersAsync(string referenceNumber)
     {
         var academies = await academyRepository.GetAcademiesInTrustPupilNumbersByTrnAsync(referenceNumber);
-        var pupilNumbers = await trustPupilService.GetPupilCountsForSchoolsInTrustAsync(referenceNumber);
 
         return academies.Select(a =>
             new AcademyPupilNumbersServiceModel(a.Urn, a.EstablishmentName, a.PhaseOfEducation, a.AgeRange,
-                GetNumberOfPupils(a), a.SchoolCapacity)).ToArray();
+                ToStatistic(a.NumberOfPupils), a.SchoolCapacity)).ToArray();
 
-        Statistic<int> GetNumberOfPupils(AcademyPupilNumbers p)
-        {
-            if (!int.TryParse(p.Urn, out var urn)) return Statistic<int>.NotAvailable;
-
-            return pupilNumbers.TryGetValue(urn, out var value) ? value : Statistic<int>.NotAvailable;
-        }
+        static Statistic<int> ToStatistic(int? value) =>
+            value.HasValue ? new Statistic<int>.WithValue(value.Value) : Statistic<int>.NotAvailable;
     }
 
     public async Task<AcademyFreeSchoolMealsServiceModel[]> GetAcademiesInTrustFreeSchoolMealsAsync(string referenceNumber)

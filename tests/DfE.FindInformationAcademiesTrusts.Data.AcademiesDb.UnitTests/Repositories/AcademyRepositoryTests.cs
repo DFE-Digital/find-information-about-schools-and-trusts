@@ -74,10 +74,8 @@ public class AcademyRepositoryTests
                     Name = "Test",
                     Code = "1234"
                 },
-                Census = new CensusDto
-                {
-                    NumberOfPupils = "9999",
-                },
+                NoOfBoys = "100",
+                NoOfGirls = "200",
                 StatutoryHighAge = "3",
                 StatutoryLowAge = "2",
                 SchoolCapacity = "332"
@@ -91,21 +89,13 @@ public class AcademyRepositoryTests
                     Name = "Test2",
                     Code = "1235"
                 },
-                Census = new CensusDto
-                {
-                    NumberOfPupils = "8888",
-                },
+                NoOfBoys = "25",
+                NoOfGirls = "45",
                 StatutoryHighAge = "4",
                 StatutoryLowAge = "3",
                 SchoolCapacity = "333"
             }
         });
-
-        _mockAcademiesDbContext.EdperfFiats.AddRange([
-            new EdperfFiat { Urn = 1234, DownloadYear = "2020-2021", CensusNor = "100" },
-            new EdperfFiat { Urn = 1234, DownloadYear = "2023-2024", CensusNor = "1234" },
-            new EdperfFiat { Urn = 1235, DownloadYear = "2023-2024", CensusNor = "1235" }
-        ]);
 
         var result = await _sut.GetAcademiesInTrustPupilNumbersByTrnAsync(ReferenceNumber);
         result.Should().HaveCount(2);
@@ -116,14 +106,14 @@ public class AcademyRepositoryTests
                 "Academy1",
                 "Test",
                 new AgeRange(2, 3),
-                1234,
+                300,
                 332),
             new AcademyPupilNumbers(
                 "1235",
                 "Academy2",
                 "Test2",
                 new AgeRange(3, 4),
-                1235,
+                70,
                 333)
         });
     }
@@ -306,27 +296,19 @@ public class AcademyRepositoryTests
             {
                 Name = "Academies",
             },
-            Census = new CensusDto
-            {
-                NumberOfPupils = "9999",
-            },
+            NoOfBoys = n.ToString(),
+            NoOfGirls = n.ToString(),
             SchoolCapacity = (n * 15).ToString()
         }).ToArray();
 
         _mockGetEstablishments.GetEstablishmentsByTrustReferenceNumber(ReferenceNumber).Returns(establishments);
-        _mockAcademiesDbContext.EdperfFiats.AddRange([
-            new EdperfFiat { Urn = 1000, DownloadYear = "2020-2021", CensusNor = "10" },
-            new EdperfFiat { Urn = 1000, DownloadYear = "2023-2024", CensusNor = "100" },
-            new EdperfFiat { Urn = 1001, DownloadYear = "2023-2024", CensusNor = "101" },
-            new EdperfFiat { Urn = 1002, DownloadYear = "2023-2024", CensusNor = "102" }
-        ]);
 
         var result = await _sut.GetOverviewOfAcademiesInTrustAsync(ReferenceNumber);
 
         result.Should().BeEquivalentTo([
-            new AcademyOverview("1000", "Local authority 1000", 100, 15000),
-            new AcademyOverview("1001", "Local authority 1001", 101, 15015),
-            new AcademyOverview("1002", "Local authority 1002", 102, 15030)
+            new AcademyOverview("1000", "Local authority 1000", 2000, 15000),
+            new AcademyOverview("1001", "Local authority 1001", 2002, 15015),
+            new AcademyOverview("1002", "Local authority 1002", 2004, 15030)
         ]);
     }
 
