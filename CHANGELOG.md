@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased](https://github.com/DFE-Digital/find-information-about-schools-and-trusts/releases/tag/production-2026-11-13.7990...HEAD)
 
 ---
+## [Release-89][release-89] - 2026-12-02
+
+### Changed
+- 312305 : LA lead contact attached to LA (Backend) 
+
+--
 ## [Release-88][release-88] - 2026-11-13
 
 ### Changed
