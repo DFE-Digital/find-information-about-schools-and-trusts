@@ -38,7 +38,6 @@ public class AcademyRepository(IAcademiesDbContext academiesDbContext, IGetEstab
     public async Task<AcademyPupilNumbers[]> GetAcademiesInTrustPupilNumbersByTrnAsync(string referenceNumber)
     {
         var details = await getEstablishments.GetEstablishmentsByTrustReferenceNumber(referenceNumber);
-        var censusNumbers = await GetMostRecentCensusByUrnAsync(details.Select(e => e.Urn));
 
         return details
             .Select(e => new AcademyPupilNumbers(
@@ -46,7 +45,9 @@ public class AcademyRepository(IAcademiesDbContext academiesDbContext, IGetEstab
                 e.Name,
                 e.PhaseOfEducation.Name,
                 new AgeRange(e.StatutoryLowAge, e.StatutoryHighAge),
-                GetCensusValue(e.Urn, censusNumbers, ef => ef.CensusNor.ParseAsNullableInt()),
+                e.NoOfBoys.ParseAsNullableInt() is { } boys
+                    ? boys + (e.NoOfGirls.ParseAsNullableInt() ?? 0)
+                    : e.NoOfGirls.ParseAsNullableInt(),
                 e.SchoolCapacity.ParseAsNullableInt()))
             .ToArray();
     }
@@ -96,12 +97,11 @@ public class AcademyRepository(IAcademiesDbContext academiesDbContext, IGetEstab
     public async Task<AcademyOverview[]> GetOverviewOfAcademiesInTrustAsync(string referenceNumber)
     {
         var result = await getEstablishments.GetEstablishmentsByTrustReferenceNumber(referenceNumber);
-        var census = await GetMostRecentCensusByUrnAsync(result.Select(e => e.Urn));
 
         return result.Select(e => new AcademyOverview(
                 e.Urn.ToString(),
                 e.LocalAuthorityName,
-                GetCensusValue(e.Urn, census, ef => ef.CensusNor.ParseAsNullableInt()),
+                e.NoOfBoys.ParseAsNullableInt() + e.NoOfGirls.ParseAsNullableInt(),
                 e.SchoolCapacity.ParseAsNullableInt()
             )).ToArray();
     }

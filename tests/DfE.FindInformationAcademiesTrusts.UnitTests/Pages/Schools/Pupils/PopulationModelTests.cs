@@ -39,7 +39,7 @@ public class PopulationModelTests : BasePupilsAreaModelTests<PopulationModel>
         var expectedPopulationDataViewModels = Enumerable
             .Range(earliestYear, expectedNumberOfYears).Select(year =>
                 new PopulationDataViewModel(
-                    year,
+                    $"{year - 1}/{year % 100:D2}",
                     "1000",
                     "1000",
                     "100 (10.0%)",
@@ -81,7 +81,7 @@ public class PopulationModelTests : BasePupilsAreaModelTests<PopulationModel>
         );
 
         var expectedPopulationDataViewModel = new PopulationDataViewModel(
-            2025,
+            "2024/25",
             expectedDisplayValue,
             expectedSortValue,
             expectedDisplayValue,

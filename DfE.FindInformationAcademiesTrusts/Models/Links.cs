@@ -38,6 +38,11 @@ public static class Links
     public static class LocalAuthorities
     {
         public static readonly LinkItem LocalAuthoritiesSearch = AddLinkItem(backText: "Back", page: "/localauthorities/search");
+        public static readonly LinkItem LocalAuthoritiesResults = AddLinkItem(backText: "Back", page: "/LocalAuthorities/Results");
+        public static readonly LinkItem LocalAuthoritySchools = AddLinkItem(backText: "Back", page: "/LocalAuthorities/Schools");
+        public static readonly LinkItem LocalAuthorityPupilNumbers = AddLinkItem(backText: "Back", page: "/LocalAuthorities/PupilNumbers");
+        public static readonly LinkItem LocalAuthorityContacts = AddLinkItem(backText: "Back", page: "/LocalAuthorities/Contacts");
+        public static readonly LinkItem EditLocalAuthorityContact = AddLinkItem(backText: "Back", page: "/LocalAuthorities/EditContact");
     }
     
 }

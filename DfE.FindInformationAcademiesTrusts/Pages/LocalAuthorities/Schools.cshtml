@@ -1,0 +1,56 @@
+@page "/localauthorities/schools"
+@using Dfe.FindInformationAcademiesTrusts.Models
+@model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.SchoolsModel
+
+@{
+  Layout = "_LaLayout";
+  ViewData["Title"] = $"Details - Schools - {Model.LocalAuthority.Name}";
+}
+
+<div>
+    <span data-testid="la-code" class="govuk-visually-hidden">@Model.LocalAuthority.Code</span>
+    <h2 class="govuk-heading-l">Schools the LA supports</h2>
+
+    <div class="govuk-tabs">
+      <ul class="govuk-tabs__list">
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+          <a class="govuk-tabs__tab" asp-page="@Links.LocalAuthorities.LocalAuthoritySchools.Page" asp-route-laCode="@Model.LocalAuthority.Code">Details</a>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <a class="govuk-tabs__tab" asp-page="@Links.LocalAuthorities.LocalAuthorityPupilNumbers.Page" asp-route-laCode="@Model.LocalAuthority.Code">Pupil numbers</a>
+        </li>
+      </ul>
+
+      <div class="govuk-tabs__panel">
+        <div class="app-table-container">
+          <table class="govuk-table si-row-colours-table" data-module="moj-sortable-table" aria-describedby="la-details-caption">
+            <caption class="govuk-table__caption govuk-table__caption--m" id="la-details-caption">Details</caption>
+            <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-body govuk-table__header" aria-sort="ascending">School name</th>
+              <th scope="col" class="govuk-body govuk-table__header" aria-sort="none">URN</th>
+              <th scope="col" class="govuk-body govuk-table__header" aria-sort="none">Type</th>
+              <th scope="col" class="govuk-body govuk-table__header" aria-sort="none">Rural or urban</th>
+            </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+            @foreach (var school in Model.Schools)
+            {
+              <tr class="govuk-table__row" data-testid="school-row">
+                <td class="govuk-body govuk-table__cell" data-sort-value="@school.Name" data-testid="school-name">
+                  <a class="govuk-link" asp-page="/Schools/Overview/Details" asp-route-urn="@school.Urn">@school.Name</a>
+                </td>
+                <td class="govuk-body govuk-table__cell" data-testid="urn">@school.Urn</td>
+                <td class="govuk-body govuk-table__cell" data-testid="type">@school.Type</td>
+                <td class="govuk-body govuk-table__cell" data-testid="urban-or-rural">@(string.IsNullOrWhiteSpace(school.RuralOrUrban) ? "No data" : school.RuralOrUrban)</td>
+              </tr>
+            }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <partial name="Shared/DataSource/_SourceList" model="@Model.DataSourcesPerPage" />
+  </div>

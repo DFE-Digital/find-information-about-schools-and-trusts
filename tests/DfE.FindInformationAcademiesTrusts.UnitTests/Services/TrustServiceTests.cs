@@ -28,7 +28,6 @@ public class TrustServiceTests
     private readonly IAcademyRepository _mockAcademyRepository = Substitute.For<IAcademyRepository>();
     private readonly ITrustRepository _mockTrustRepository = Substitute.For<ITrustRepository>();
     private readonly ITrustGovernanceProvider _mockTrustGovernanceProvider = Substitute.For<ITrustGovernanceProvider>();
-    private readonly ITrustPupilService _mockTrustPupilService = Substitute.For<ITrustPupilService>();
     private readonly IDateTimeProvider _mockDateTimeProvider = Substitute.For<IDateTimeProvider>();
     private readonly ITrustOverviewProvider _mockTrustOverviewProvider = Substitute.For<ITrustOverviewProvider>();
     private readonly MockMemoryCache _mockMemoryCache = new();
@@ -41,7 +40,6 @@ public class TrustServiceTests
         _sut = new TrustService(_mockAcademyRepository,
             _mockTrustRepository,
             _mockTrustGovernanceProvider,
-            _mockTrustPupilService,
             _mockMemoryCache.Object,
             _mockDateTimeProvider,
             _mockTrustOverviewProvider);
@@ -372,14 +370,13 @@ public class TrustServiceTests
         var trustReferenceNumber = "5678";
         var academiesOverview = new AcademyOverview[]
         {
-            new("1001", "LocalAuthorityA", null, 600),
-            new("1002", "LocalAuthorityB", null, 500),
-            new("1003", "LocalAuthorityA", null, 400)
+            new("1001", "LocalAuthorityA", 400, 600),
+            new("1002", "LocalAuthorityB", 400, 500),
+            new("1003", "LocalAuthorityA", 400, 400)
         };
 
         _mockAcademyRepository.GetOverviewOfAcademiesInTrustAsync(trustReferenceNumber).Returns(Task.FromResult(academiesOverview));
         _mockTrustOverviewProvider.GetTrustOverviewAsync(trustReferenceNumber).Returns(Task.FromResult(BaseTrustOverview with { Uid = uid, TrustReferenceNumber = trustReferenceNumber }));
-        _mockTrustPupilService.GetTotalPupilCountForTrustAsync(trustReferenceNumber).Returns(1200);
 
         // Act
         var result = await _sut.GetTrustOverviewAsync(trustReferenceNumber, uid);
@@ -406,7 +403,6 @@ public class TrustServiceTests
 
         _mockAcademyRepository.GetOverviewOfAcademiesInTrustAsync(uid).Returns(academiesOverview);
         _mockTrustOverviewProvider.GetTrustOverviewAsync(trustReferenceNumber).Returns(BaseTrustOverview with { Uid = uid, TrustReferenceNumber = trustReferenceNumber });
-        _mockTrustPupilService.GetTotalPupilCountForTrustAsync(uid).Returns(0);
 
         // Act
         var result = await _sut.GetTrustOverviewAsync(trustReferenceNumber, uid);
@@ -427,14 +423,13 @@ public class TrustServiceTests
         var trustReferenceNumber = "5678";
         var academiesOverview = new AcademyOverview[]
         {
-            new("1001", "LocalAuthorityA", null, 600),
-            new("1002", "LocalAuthorityB", null, null), // Missing capacity
-            new("1003", "LocalAuthorityA", null, 400)
+            new("1001", "LocalAuthorityA", 100, 600),
+            new("1002", "LocalAuthorityB", 300, null), // Missing capacity
+            new("1003", "LocalAuthorityA", 600, 400)
         };
 
         _mockAcademyRepository.GetOverviewOfAcademiesInTrustAsync(trustReferenceNumber).Returns(Task.FromResult(academiesOverview));
         _mockTrustOverviewProvider.GetTrustOverviewAsync(trustReferenceNumber).Returns(Task.FromResult(BaseTrustOverview with { Uid = uid, TrustReferenceNumber = trustReferenceNumber }));
-        _mockTrustPupilService.GetTotalPupilCountForTrustAsync(uid).Returns(1000);
 
         // Act
         var result = await _sut.GetTrustOverviewAsync(trustReferenceNumber, uid);

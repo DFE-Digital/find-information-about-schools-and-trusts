@@ -97,10 +97,10 @@ class SchoolPupilsPage {
         this.elements.population.yearHeaders().should('have.length.at.least', 1);
         this.elements.population.yearHeaders().each(($header) => {
             cy.wrap($header).should('be.visible');
-            // Year should be a 4-digit number (e.g., 2023, 2024)
+            // Year should be an academic year (e.g., 2023/24, 2024/25)
             cy.wrap($header).should(($el) => {
                 const text = $el.text().trim();
-                expect(text).to.match(/^\d{4}$/, 'Year header should be a 4-digit year');
+                expect(text).to.match(/^\d{4}\/\d{2}$/, 'Year header should be an academic year');
             });
         });
 
@@ -169,10 +169,10 @@ class SchoolPupilsPage {
         this.elements.attendance.yearHeaders().should('have.length.at.least', 1);
         this.elements.attendance.yearHeaders().each(($header) => {
             cy.wrap($header).should('be.visible');
-            // Year should be a 4-digit number (e.g., 2023, 2024)
+            // Year should be an academic year (e.g., 2023/24, 2024/25)
             cy.wrap($header).should(($el) => {
                 const text = $el.text().trim();
-                expect(text).to.match(/^\d{4}$/, 'Year header should be a 4-digit year');
+                expect(text).to.match(/^\d{4}\/\d{2}$/, 'Year header should be an academic year');
             });
         });
 
@@ -228,7 +228,7 @@ class SchoolPupilsPage {
 
 
     public checkYearHeadersPresent(): this {
-        // Simple check: year headers should be visible and contain 4-digit years
+        // Simple check: year headers should be visible and contain academic years
         this.elements.population.yearHeaders().should('have.length.at.least', 1);
         this.elements.population.yearHeaders().each(($header) => {
             cy.wrap($header).should('be.visible');

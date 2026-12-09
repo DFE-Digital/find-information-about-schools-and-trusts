@@ -1,11 +1,14 @@
 @page "/localauthorities/contacts"
+@using Dfe.FindInformationAcademiesTrusts.Models
+@using DfE.FindInformationAcademiesTrusts.Pages.Shared.NavMenu
 @using DfE.FindInformationAcademiesTrusts.Domain.Enums
 @using DfE.FindInformationAcademiesTrusts.Extensions
 @model DfE.FindInformationAcademiesTrusts.Pages.LocalAuthorities.ContactsModel
 
 @{
   Layout = "_LaLayout";
-  ViewData["Title"] = $"Contacts - {Model.LocalAuthority.Name}";
+  NavLink[] contactsSubNav = [new(true, null, "In DfE", Links.LocalAuthorities.LocalAuthorityContacts.Page, "contacts-in-dfe-tab", new Dictionary<string, string> { ["laCode"] = Model.LocalAuthority.Code ?? string.Empty })];
+  ViewData["Title"] = $"In Dfe -Contacts - {Model.LocalAuthority.Name}";
 }
 
 @if (!string.IsNullOrWhiteSpace(TempData["ContactUpdatedMessage"] as string))
@@ -21,9 +24,12 @@
   </div>
 }
 
+<h2 class="govuk-heading-l" data-testid="page-name">Contacts</h2>
+<partial name="Shared/NavMenu/_SubNav" model="contactsSubNav" />
+
 <div class="govuk-grid-row" data-testid="la-contacts-section">
   <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-m" data-testid="subpage-header">Contacts</h2>
+    <h3 class="govuk-heading-m" data-testid="subpage-header">Contacts in DfE</h3>
 
     <div class="govuk-summary-card" data-testid="contact-card-regions-group-la-lead">
       <div class="govuk-summary-card__title-wrapper">
@@ -31,10 +37,13 @@
           @SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString()
         </h3>
         <div class="govuk-summary-card__actions">
-          <a class="govuk-link" asp-page="/LocalAuthorities/EditContact" asp-route-laCode="@Model.LocalAuthority.Code">Change<span class="govuk-visually-hidden"> details of this contact (@SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString())</span></a>
+          <a class="govuk-link" asp-page="@Links.LocalAuthorities.EditLocalAuthorityContact.Page" asp-route-laCode="@Model.LocalAuthority.Code">Change<span class="govuk-visually-hidden"> details of this contact (@SchoolContactRole.RegionsGroupLocalAuthorityLead.MapRoleToViewString())</span></a>
         </div>
       </div>
+
       <partial name="Contact/_DisplayContact" model="(Model.Contacts.RegionsGroupLocalAuthorityLead?.Name, Model.Contacts.RegionsGroupLocalAuthorityLead?.Email)"/>
     </div>
   </div>
 </div>
+
+<partial name="Shared/DataSource/_SourceList" model="@Model.DataSourcesPerPage" />

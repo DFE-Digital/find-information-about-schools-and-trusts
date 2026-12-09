@@ -1,4 +1,4 @@
-﻿using DfE.FindInformationAcademiesTrusts.Data.Enums;
+using DfE.FindInformationAcademiesTrusts.Data.Enums;
 using DfE.FindInformationAcademiesTrusts.HttpServices;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared;
 using DfE.FindInformationAcademiesTrusts.Pages.Shared.DataSource;
@@ -24,7 +24,7 @@ public record LocalAuthoritySchool(
         : null;
 }
 
-public class OverviewModel(
+public class SchoolsModel(
     IGetLocalAuthorities getLocalAuthorities,
     IGetEstablishmentsTemp getEstablishments,
     IDataSourceService dataSourceService,
@@ -36,6 +36,7 @@ public class OverviewModel(
     public string LaName => LocalAuthority?.Name ?? string.Empty;
     string ILocalAuthorityAreaModel.LaCode => LocalAuthority?.Code ?? string.Empty;
     public string ActiveTab => "schools";
+    int ILocalAuthorityAreaModel.SchoolCount => Schools.Count;
 
     public IReadOnlyList<LocalAuthoritySchool> Schools { get; private set; } = [];
 
@@ -69,8 +70,12 @@ public class OverviewModel(
                 SumPupils(e.NoOfBoys?.ToString(), e.NoOfGirls?.ToString())))
             .ToList();
         var giasDataSource = await dataSourceService.GetAsync(Source.Gias);
-        DataSourcesPerPage.Add(new DataSourcePageListEntry("School details and pupil numbers",
-            [new DataSourceListEntry(giasDataSource)]));
+        DataSourcesPerPage.AddRange(
+        [
+            new DataSourcePageListEntry("Local authority details", [new DataSourceListEntry(giasDataSource)]),
+            new DataSourcePageListEntry("Local authority summary", [new DataSourceListEntry(giasDataSource)]),
+            new DataSourcePageListEntry("Reference numbers", [new DataSourceListEntry(giasDataSource)])
+        ]);
 
         return Page();
     }

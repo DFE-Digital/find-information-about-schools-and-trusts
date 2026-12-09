@@ -1,4 +1,4 @@
-﻿using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Commands;
+using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Commands;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Models;
 using DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Queries;
 using DfE.FindInformationAcademiesTrusts.Domain.Entities;
@@ -17,6 +17,7 @@ public class EditContactModelTests
     private const int LaCode = 383;
 
     private readonly EditContactModel _sut;
+    private readonly IGetEstablishmentsTemp _mockGetEstablishments = Substitute.For<IGetEstablishmentsTemp>();
     private readonly IMediator _mockMediator = Substitute.For<IMediator>();
     private readonly IGetLocalAuthorities _mockGetLocalAuthorities = Substitute.For<IGetLocalAuthorities>();
     private readonly NameAndCodeDto _authority = new() { Code = LaCode.ToString(), Name = "Leeds" };
@@ -26,7 +27,7 @@ public class EditContactModelTests
         _mockGetLocalAuthorities.SearchLocalAuthorities(null, LaCode.ToString())
             .Returns(new List<NameAndCodeDto> { _authority });
 
-        _sut = new EditContactModel(_mockGetLocalAuthorities, _mockMediator)
+        _sut = new EditContactModel(_mockGetLocalAuthorities, _mockGetEstablishments, _mockMediator)
         {
             LaCode = LaCode.ToString(), Name = "New Name", Email = "new.name@education.gov.uk"
         };

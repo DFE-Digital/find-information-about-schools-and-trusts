@@ -39,7 +39,7 @@ public class AttendanceModelTests : BasePupilsAreaModelTests<AttendanceModel>
         var expectedAttendanceDataViewModels = Enumerable
             .Range(earliestYear, expectedNumberOfYears).Select(year =>
                 new AttendanceDataViewModel(
-                    year,
+                    $"{year - 1}/{year % 100:D2}",
                     "10.0%",
                     "10.0",
                     "8.5%",
@@ -68,7 +68,7 @@ public class AttendanceModelTests : BasePupilsAreaModelTests<AttendanceModel>
         );
 
         var expectedAttendanceDataViewModel = new AttendanceDataViewModel(
-            2025,
+            "2024/25",
             expectedDisplayValue,
             expectedSortValue,
             expectedDisplayValue,
