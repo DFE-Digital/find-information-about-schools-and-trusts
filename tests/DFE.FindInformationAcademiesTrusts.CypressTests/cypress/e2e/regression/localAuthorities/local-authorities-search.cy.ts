@@ -1,7 +1,7 @@
 import homePage from '../../../pages/homePage';
 import localAuthoritiesPage from '../../../pages/local-authorities/localAuthoritiesPage';
 
-describe('User navigated to the Local authorities taband performs searches', () => {
+describe('User navigated to the Local authorities page and performs searches', () => {
   beforeEach(() => {
     cy.visit("/");
     homePage
@@ -69,7 +69,6 @@ describe('User navigated to the Local authorities taband performs searches', () 
     localAuthoritiesPage
       .searchFor('Manchester')
       .correctBreadcrumbDisplays('Manchester');
-
   });
 
   it('navigate to the Contacts tab', () => {

@@ -7,14 +7,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased](https://github.com/DFE-Digital/find-information-about-schools-and-trusts/releases/tag/production-2026-11-13.7990...HEAD)
 
 ---
-## [Release-90][release-90] - 2026-12-07
-
-### Changed
-- 312521 : Display other tools and products on the Local Authorities landing page
-- 311249 : Search for a Local Authority
-- 311613 : Facelift - LA, Schools & Trusts - Apply the Local Authorities page facelift in line with the approved design
-
---
 ## [Release-89][release-89] - 2026-12-02
 
 ### Changed

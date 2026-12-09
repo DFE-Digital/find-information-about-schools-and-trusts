@@ -43,7 +43,6 @@ class LocalAuthoritiesPage {
     public assertSearchInputVisible(): this {
         this.elements.laSearchBox().should('be.visible');
         this.elements.searchInput().should('be.visible');
-
         cy.get('[data-testid="search"]')
             .should('be.visible')
             .and('be.enabled');
@@ -81,7 +80,6 @@ class LocalAuthoritiesPage {
     }
 
     public assertSearchResultsContain(value: string): this {
-
         cy.contains('a, td, th, li, span, div', value, { matchCase: false }).should('be.visible');
         return this;
     }
@@ -116,11 +114,11 @@ class LocalAuthoritiesPage {
     public detailsTabOpensByDefault(): this {
         cy.get('h2').should('contain.text', 'Schools the LA supports');
         cy.get('#la-details-caption').should('be.visible');
+       
         return this;
     }
 
     public displaySchoolRecordsWithDetails(): this {
-
         cy.get('.govuk-tabs__tab').first().should('be.visible').click();
         cy.get('#la-details-caption').should('be.visible')
             .closest('table').within(() => {
@@ -147,7 +145,6 @@ class LocalAuthoritiesPage {
     }
 
     public displayPupilNumbersRecordsWithDetails(): this {
-
         cy.get('#la-pupils-caption').should('be.visible')
             .closest('table').within(() => {
                 cy.get('thead th').should(($headers) => {
@@ -187,7 +184,6 @@ class LocalAuthoritiesPage {
         cy.get('[data-testid="breadcrumb-home-link"] a')
             .should('have.text', 'Home')
             .and('have.attr', 'href', '/localauthorities/search');
-
         cy.get('.govuk-breadcrumbs__list-item').should('have.length', 3);
         cy.get('.govuk-breadcrumbs__list-item').eq(1)
             .invoke('text')
@@ -211,7 +207,6 @@ class LocalAuthoritiesPage {
     public displayInDfeContactDetails(): this {
         cy.get('[data-testid="contacts-in-dfe-tab"]').should('be.visible');
         cy.get('.govuk-summary-card').should('contain', 'Regions group local authority lead');
-
 
         return this;
     }
@@ -238,11 +233,11 @@ class LocalAuthoritiesPage {
             .find('th a, td a')
             .first()
             .click();
+
         return this;
     }
 
     public navigatesToSchoolDetailsPage(): this {
-
         cy.url().should('include', '/schools/overview/details');
         return this;
     }
