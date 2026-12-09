@@ -22,10 +22,8 @@ public interface ITrustService
 
 public class TrustService(
     IAcademyRepository academyRepository,
-    //IGetEstablishmentsTemp getEstablishments,
     ITrustRepository trustRepository,
     ITrustGovernanceProvider trustGovernanceProvider,
-    ITrustPupilService trustPupilService,
     IMemoryCache memoryCache,
     IDateTimeProvider dateTimeProvider,
     ITrustOverviewProvider trustOverviewProvider)
@@ -118,7 +116,7 @@ public class TrustService(
             .GroupBy(a => a.LocalAuthority)
             .ToDictionary(g => g.Key, g => g.Count());
 
-        var totalPupilNumbers = await trustPupilService.GetTotalPupilCountForTrustAsync(trustReferenceNumber);
+        var totalPupilNumbers = academiesOverview.Sum(a => a.NumberOfPupils ?? 0);
         var totalCapacity = academiesOverview.Sum(a => a.SchoolCapacity ?? 0);
 
         var hasIncompleteCapacityData = academiesOverview.Any(a => a.SchoolCapacity is null);

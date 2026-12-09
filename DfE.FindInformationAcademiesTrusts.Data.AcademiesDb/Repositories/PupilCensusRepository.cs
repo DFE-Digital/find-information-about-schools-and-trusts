@@ -1,13 +1,11 @@
-using DfE.FindInformationAcademiesTrusts.Data.AcademiesDb.AcademiesDbServices;
 using DfE.FindInformationAcademiesTrusts.Data.AcademiesDb.Contexts;
-using DfE.FindInformationAcademiesTrusts.Data.AcademiesDb.Extensions;
 using DfE.FindInformationAcademiesTrusts.Data.AcademiesDb.Models.Edperf_Mstr;
 using DfE.FindInformationAcademiesTrusts.Data.Repositories.PupilCensus;
 using Microsoft.EntityFrameworkCore;
 
 namespace DfE.FindInformationAcademiesTrusts.Data.AcademiesDb.Repositories;
 
-public class PupilCensusRepository(IAcademiesDbContext dbContext, IGetEstablishments getEstablishments) : IPupilCensusRepository
+public class PupilCensusRepository(IAcademiesDbContext dbContext) : IPupilCensusRepository
 {
     public async Task<AnnualStatistics<SchoolPopulation>> GetSchoolPopulationStatisticsAsync(int urn)
     {
@@ -25,33 +23,6 @@ public class PupilCensusRepository(IAcademiesDbContext dbContext, IGetEstablishm
         }
         
         return annualStatistics;
-    }
-
-    public async Task<TrustStatistics<SchoolPopulation>> GetMostRecentPopulationStatisticsForTrustAsync(string trustReferenceNumber)
-    {
-        var establishments = await getEstablishments.GetEstablishmentsByTrustReferenceNumber(trustReferenceNumber);
-
-        var urns = establishments
-            .Select(establishment => establishment.Urn.ParseAsNullableInt())
-            .Where(urn => urn is not null)
-            .Select(urn => urn!.Value)
-            .Distinct()
-            .ToList();
-
-        var results = await dbContext.EdperfFiats
-            .Where(ef => urns.Contains(ef.Urn))
-            .GroupBy(ef => ef.Urn)
-            .Select(grp => grp.OrderByDescending(ef => ef.DownloadYear).First())
-            .ToListAsync();
-
-        var trustStatistics = new TrustStatistics<SchoolPopulation>();
-
-        foreach (var result in results)
-        {
-            trustStatistics.Add(result.Urn, ConvertEdperfFiatToSchoolPopulation(result));
-        }
-
-        return trustStatistics;
     }
 
     private static SchoolPopulation ConvertEdperfFiatToSchoolPopulation(EdperfFiat edperfFiat)
