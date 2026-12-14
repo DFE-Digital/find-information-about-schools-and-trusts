@@ -7,8 +7,8 @@ describe('Local Authority Accessibility', () => {
     beforeEach(() => {
         cy.visit('/');
         homePage
-         .verifyHeading('Find information about trusts and schools')
-         .clickLocalAuthoritiesTab();
+            .verifyHeading('Find information about trusts and schools')
+            .clickLocalAuthoritiesTab();
     });
 
     describe('Local Authority Page should be accessible', () => {
@@ -18,9 +18,18 @@ describe('Local Authority Accessibility', () => {
         });
 
         it('should have no accessibility violations on a Local Authority details page', () => {
-            localAuthoritiesPage.searchFor('Leeds')
+            localAuthoritiesPage
+                .searchFor('Leeds')
+                .schoolsTheLaSupportsTabOpens()
             cy.checkAccessibility();
         });
 
+        it('should have no accessibility violations on a Local Authority contacts page', () => {
+            localAuthoritiesPage
+                .searchFor('Leeds')
+                .clickFirstSchoolRecord()
+                .navigatetoContactsTab()
+            cy.checkAccessibility();
+        });
     });
 });
