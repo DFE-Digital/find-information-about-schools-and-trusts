@@ -105,14 +105,15 @@ class LocalAuthoritiesPage {
     }
 
     public schoolsTheLaSupportsTabOpens(): this {
-        cy.get('h2').should('contain.text', 'Schools the LA supports');
+        cy.get('.govuk-service-navigation__active-fallback').should('be.visible');
+        cy.get('h2').should('contain.text', 'LA maintained schools');
         cy.url().should('include', '/localauthorities/schools');
 
         return this;
     }
 
     public detailsTabOpensByDefault(): this {
-        cy.get('h2').should('contain.text', 'Schools the LA supports');
+        cy.get('h2').should('contain.text', 'LA maintained schools');
         cy.get('#la-details-caption').should('be.visible');
        
         return this;
