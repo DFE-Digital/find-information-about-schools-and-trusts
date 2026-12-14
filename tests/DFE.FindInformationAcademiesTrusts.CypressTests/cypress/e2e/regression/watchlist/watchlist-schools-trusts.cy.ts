@@ -50,13 +50,13 @@ describe('User navigates to the FAST site and by default \'Trust and school\' ta
                 .clickAddToWatchlistButton()
                 .selectSchoolEstablishmentType()
                 .clickContinue()
-                .searchForSchool('Fleet Primary School')
+                .searchForSchool('Heath School')
                 .clickContinue()
                 .confirmSchoolDetails('School name, URN,Trust, Local authority')
                 .verifyButtonsOnConfirmationPage()
                 .clickSaveAndComplete()
                 .successMessageAppears('School added to watchlist')
-                .schoolAppearsInWatchlistTable('Fleet Primary School');
+                .schoolAppearsInWatchlistTable('Heath School');
         });
 
         it('user should be able to sort the columns in the School tab', () => {
