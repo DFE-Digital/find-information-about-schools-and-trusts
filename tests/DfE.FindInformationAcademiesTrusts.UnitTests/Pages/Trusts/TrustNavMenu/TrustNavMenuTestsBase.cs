@@ -62,7 +62,7 @@ public abstract class TrustNavMenuTestsBase
         //Set properties applicable to all types
         mockPage.Uid = uid;
         mockPage.ReferenceNumber = referenceNumber;
-        mockPage.TrustSummary = new TrustSummaryServiceModel(uid, referenceNumber,"MY TRUST", "Multi-academy trust", numberOfAcademies);
+        mockPage.TrustSummary = new TrustSummaryServiceModel(uid, referenceNumber,"MY TRUST", "Multi-academy trust", numberOfAcademies, "Yorkshire and the Humber");
 
         //Add extra info for some pages
         switch (mockPage)

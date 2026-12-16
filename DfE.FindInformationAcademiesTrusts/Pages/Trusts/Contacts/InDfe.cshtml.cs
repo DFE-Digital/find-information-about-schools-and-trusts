@@ -23,7 +23,7 @@ public class InDfeModel(IMediator mediator, IDataSourceService dataSourceService
 
     public TrustContact? TrustRelationshipManager { get; set; }
     public TrustContact? TrustRegulationLead { get; set; }
-    public required string TrustRegulationLeadDefault { get; set; }
+    public string? TrustRegulationLeadDefault { get; set; }
 
     public override async Task<IActionResult> OnGetAsync()
     {

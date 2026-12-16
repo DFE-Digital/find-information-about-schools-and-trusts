@@ -19,14 +19,14 @@ public class UpdateTrustContactTests
     [Fact]
     public async Task Handle_NoExistingContact_AddsContactAndReportsBothUpdated()
     {
-        var command = new UpdateTrustContactCommand(1234, TrustContactRole.SfsoLead, "Name", "name@education.gov.uk");
+        var command = new UpdateTrustContactCommand(1234, TrustContactRole.TrustRegulationLead, "Name", "name@education.gov.uk");
 
         var result = await _handler.Handle(command, CancellationToken.None);
 
         Assert.True(result.NameUpdated);
         Assert.True(result.EmailUpdated);
         _mockContactRepository.Verify(repo => repo.AddAsync(
-            It.Is<TrustContact>(c => c.Uid == 1234 && c.Role == TrustContactRole.SfsoLead && c.Name == "Name" &&
+            It.Is<TrustContact>(c => c.Uid == 1234 && c.Role == TrustContactRole.TrustRegulationLead && c.Name == "Name" &&
                                      c.Email == "name@education.gov.uk"),
             It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -40,13 +40,13 @@ public class UpdateTrustContactTests
         bool expectedNameUpdated, bool expectedEmailUpdated)
     {
         var existing = new TrustContact
-            { Uid = 1234, Role = TrustContactRole.SfsoLead, Name = "Old", Email = "old@education.gov.uk" };
+            { Uid = 1234, Role = TrustContactRole.TrustRegulationLead, Name = "Old", Email = "old@education.gov.uk" };
         _mockContactRepository
-            .Setup(repo => repo.GetTrustContactAsync(1234, TrustContactRole.SfsoLead, It.IsAny<CancellationToken>()))
+            .Setup(repo => repo.GetTrustContactAsync(1234, TrustContactRole.TrustRegulationLead, It.IsAny<CancellationToken>()))
             .ReturnsAsync(existing);
 
         var result = await _handler.Handle(
-            new UpdateTrustContactCommand(1234, TrustContactRole.SfsoLead, name, email), CancellationToken.None);
+            new UpdateTrustContactCommand(1234, TrustContactRole.TrustRegulationLead, name, email), CancellationToken.None);
 
         Assert.Equal(expectedNameUpdated, result.NameUpdated);
         Assert.Equal(expectedEmailUpdated, result.EmailUpdated);
@@ -60,7 +60,7 @@ public class UpdateTrustContactTests
     [Fact]
     public async Task Handle_NullNameAndEmail_SavesEmptyStrings()
     {
-        await _handler.Handle(new UpdateTrustContactCommand(1234, TrustContactRole.SfsoLead, null, null),
+        await _handler.Handle(new UpdateTrustContactCommand(1234, TrustContactRole.TrustRegulationLead, null, null),
             CancellationToken.None);
 
         _mockContactRepository.Verify(repo => repo.AddAsync(

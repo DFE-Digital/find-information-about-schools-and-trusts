@@ -23,7 +23,8 @@ public class CurrentRatingsModelTests : BaseOfstedAreaModelTests<CurrentRatingsM
         "TR1234",
         "Some Trust",
         "Some Trust Type",
-        23
+        23,
+        "Yorkshire and the Humber"
     );
 
     public CurrentRatingsModelTests()

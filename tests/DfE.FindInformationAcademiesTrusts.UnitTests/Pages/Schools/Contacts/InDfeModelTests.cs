@@ -35,7 +35,7 @@ public class InDfeModelTests : BaseSchoolPageTests<InDfeModel>
         },
         new TrustContact
         {
-            Uid = 4321, Role = TrustContactRole.SfsoLead, Name = "SFSO Lead", Email = "sfso@education.gov.uk",
+            Uid = 4321, Role = TrustContactRole.TrustRegulationLead, Name = "SFSO Lead", Email = "sfso@education.gov.uk",
             LastModifiedAtTime = LastModified, LastModifiedByEmail = LastModifiedBy
         });
 
@@ -49,7 +49,7 @@ public class InDfeModelTests : BaseSchoolPageTests<InDfeModel>
             .Returns(new EstablishmentDto { LocalAuthorityCode = LaCode.ToString() });
         _mockMediator.Send(Arg.Any<GetSchoolDfeContactsQuery>()).Returns(_contacts);
         MockTrustService.GetTrustSummaryAsync(AcademyUrn)
-            .Returns(new TrustSummaryServiceModel("4321", "TR4321", "Some Trust", "Multi-academy trust", 1));
+            .Returns(new TrustSummaryServiceModel("4321", "TR4321", "Some Trust", "Multi-academy trust", 1, "Yorkshire and the Humber"));
 
         Sut = new InDfeModel(_mockMediator, MockDataSourceService, _mockGetEstablishments, MockSchoolService, MockTrustService,
             MockSchoolNavMenu) { Urn = SchoolUrn };
@@ -119,7 +119,7 @@ public class InDfeModelTests : BaseSchoolPageTests<InDfeModel>
         Sut.DataSourcesPerPage.Should().BeEquivalentTo([
             new DataSourcePageListEntry("In DfE", [
                 new DataSourceListEntry(ContactDataSource, "Trust relationship manager"),
-                new DataSourceListEntry(ContactDataSource, "SFSO (Schools financial support and oversight) lead")
+                new DataSourceListEntry(ContactDataSource, "Trust regulation lead")
             ]),
             new DataSourcePageListEntry("In this academy",
                 [new DataSourceListEntry(Mocks.MockDataSourceService.Gias, "Head teacher name")])

@@ -59,7 +59,7 @@ public class InTrustModelTests : BaseTrustPageTests<InTrustModel>, ITestSubpages
                 new DataSourceListEntry(new DataSourceServiceModel(Source.FiatDb, null, null),
                     "Trust relationship manager"),
                 new DataSourceListEntry(new DataSourceServiceModel(Source.FiatDb, null, null),
-                    "SFSO (Schools financial support and oversight) lead")
+                    "Trust regulation lead")
             ]),
             new DataSourcePageListEntry("In this trust", [
                 new DataSourceListEntry(GiasDataSource, "Accounting officer name"),
@@ -75,9 +75,9 @@ public class InTrustModelTests : BaseTrustPageTests<InTrustModel>, ITestSubpages
     [Fact]
     public async Task OnGetAsync_takes_in_dfe_last_updated_details_from_the_dfe_contacts()
     {
-        _mockMediator.Send(new GetTrustContactQuery(1234, TrustContactRole.SfsoLead)).Returns(new TrustContact
+        _mockMediator.Send(new GetTrustContactQuery(1234, TrustContactRole.TrustRegulationLead)).Returns(new TrustContact
         {
-            Uid = 1234, Role = TrustContactRole.SfsoLead, Name = "SFSO Lead", Email = "sfso@education.gov.uk",
+            Uid = 1234, Role = TrustContactRole.TrustRegulationLead, Name = "Trust Regulation Lead", Email = "trl@education.gov.uk",
             LastModifiedAtTime = new DateTime(2024, 2, 21), LastModifiedByEmail = "editor@education.gov.uk"
         });
 

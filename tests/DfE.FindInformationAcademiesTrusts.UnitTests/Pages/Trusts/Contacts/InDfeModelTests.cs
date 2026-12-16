@@ -20,9 +20,9 @@ public class InDfeModelTests : BaseTrustPageTests<InDfeModel>, ITestSubpages
         LastModifiedByEmail = "editor.one@education.gov.uk"
     };
 
-    private readonly TrustContact _sfsoLead = new()
+    private readonly TrustContact _trustRegulationLead = new()
     {
-        Uid = 1234, Role = TrustContactRole.SfsoLead, Name = "SFSO Lead", Email = "sfso@education.gov.uk",
+        Uid = 1234, Role = TrustContactRole.TrustRegulationLead, Name = "SFSO Lead", Email = "sfso@education.gov.uk",
         LastModifiedAtTime = new DateTime(2024, 2, 21), LastModifiedByEmail = "editor.two@education.gov.uk"
     };
 
@@ -35,8 +35,8 @@ public class InDfeModelTests : BaseTrustPageTests<InDfeModel>, ITestSubpages
     {
         _mockMediator.Send(new GetTrustContactQuery(1234, TrustContactRole.TrustRelationshipManager))
             .Returns(_trustRelationshipManager);
-        _mockMediator.Send(new GetTrustContactQuery(1234, TrustContactRole.SfsoLead))
-            .Returns(_sfsoLead);
+        _mockMediator.Send(new GetTrustContactQuery(1234, TrustContactRole.TrustRegulationLead))
+            .Returns(_trustRegulationLead);
     }
 
     [Fact]
@@ -47,7 +47,7 @@ public class InDfeModelTests : BaseTrustPageTests<InDfeModel>, ITestSubpages
         await Sut.OnGetAsync();
 
         Sut.TrustRelationshipManager.Should().Be(_trustRelationshipManager);
-        Sut.SfsoLead.Should().Be(_sfsoLead);
+        Sut.TrustRegulationLead.Should().Be(_trustRegulationLead);
     }
 
     [Fact]
@@ -56,7 +56,7 @@ public class InDfeModelTests : BaseTrustPageTests<InDfeModel>, ITestSubpages
         await Sut.OnGetAsync();
 
         Sut.TrustRelationshipManager.Should().BeNull();
-        Sut.SfsoLead.Should().BeNull();
+        Sut.TrustRegulationLead.Should().BeNull();
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public class InDfeModelTests : BaseTrustPageTests<InDfeModel>, ITestSubpages
                 new DataSourceListEntry(new DataSourceServiceModel(Source.FiatDb, null, null),
                     "Trust relationship manager"),
                 new DataSourceListEntry(new DataSourceServiceModel(Source.FiatDb, null, null),
-                    "SFSO (Schools financial support and oversight) lead")
+                    "Trust regulation lead")
             ]),
             new DataSourcePageListEntry("In this trust", [
                 new DataSourceListEntry(GiasDataSource, "Accounting officer name"),

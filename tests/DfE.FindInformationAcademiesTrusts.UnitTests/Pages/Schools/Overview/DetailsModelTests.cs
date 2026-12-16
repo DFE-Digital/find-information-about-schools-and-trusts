@@ -132,7 +132,7 @@ public class DetailsModelTests : BaseOverviewAreaModelTests<DetailsModel>
         _mockSchoolOverviewDetailsService.GetSchoolOverviewDetailsAsync(AcademyUrn)
             .Returns(_dummySchoolDetails with { DateJoinedTrust = null });
         MockTrustService.GetTrustSummaryAsync(AcademyUrn)
-            .Returns(new TrustSummaryServiceModel("1234", "TR1234","Some Trust", "Some Type", 9001));
+            .Returns(new TrustSummaryServiceModel("1234", "TR1234","Some Trust", "Some Type", 9001, "Yorkshire and the Humber"));
 
         await Sut.OnGetAsync();
 
