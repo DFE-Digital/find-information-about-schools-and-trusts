@@ -67,7 +67,7 @@ public class TrustService(
         var count = (await trustOverviewProvider.GetEstablishmentsInTrustCount(details.ReferenceNumber)) ?? 0;
         
         var trustSummaryServiceModel = new TrustSummaryServiceModel(details.GroupUid ?? string.Empty, details.ReferenceNumber,
-            details.Name, details.Type.Name, count);
+            details.Name, details.Type.Name, count, details.Gor ?? string.Empty);
 
         memoryCache.Set(cacheKey, trustSummaryServiceModel,
             new MemoryCacheEntryOptions { SlidingExpiration = TimeSpan.FromMinutes(10) });

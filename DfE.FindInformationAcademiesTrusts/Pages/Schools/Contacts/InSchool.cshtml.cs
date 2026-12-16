@@ -83,9 +83,9 @@ public class InSchoolModel(
                         null, dfeContacts.TrustRelationshipManager?.LastModifiedByEmail),
                     TrustContactRole.TrustRelationshipManager.MapRoleToViewString()),
                 new DataSourceListEntry(
-                    new DataSourceServiceModel(Source.FiatDb, dfeContacts.SfsoLead?.LastModifiedAtTime, null,
-                        dfeContacts.SfsoLead?.LastModifiedByEmail),
-                    TrustContactRole.SfsoLead.MapRoleToViewString())
+                    new DataSourceServiceModel(Source.FiatDb, dfeContacts.TrustRegulationLead?.LastModifiedAtTime, null,
+                        dfeContacts.TrustRegulationLead?.LastModifiedByEmail),
+                    TrustContactRole.TrustRegulationLead.MapRoleToViewString())
             ]
             :
             [

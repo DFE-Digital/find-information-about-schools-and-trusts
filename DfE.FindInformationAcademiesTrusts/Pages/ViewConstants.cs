@@ -81,4 +81,17 @@ public static class ViewConstants
             "Approved data tools, datasets, and guidance produced by the Data Analysis Unit (DAU).",
             "https://educationgovuk.sharepoint.com/sites/lvewp00299/SitePages/DAU%20Data%20Tools%20and%20Sources.aspx"),
     ];
+    
+    public static Dictionary<string, string> TrustRegulationLeadContacts { get; } = new Dictionary<string, string>
+    {
+        { "North East", "RG.NE@education.gov.uk" },
+        { "North West", "RG.NW@education.gov.uk" },
+        { "Yorkshire and the Humber", "RG.YH@education.gov.uk" },
+        { "East Midlands", "RG.EM@education.gov.uk" },
+        { "West Midlands", "RG.WM@education.gov.uk" },
+        { "East of England", "RG.EE@education.gov.uk" },
+        { "LONDON", "RG.LONDON@education.gov.uk" },
+        { "South East", "RG.SE@education.gov.uk" },
+        { "South West", "RG.SW@education.gov.uk" }
+    };
 }
