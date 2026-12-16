@@ -4,9 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). To see an example from a mature product in the program [see the Complete products changelog that follows the same methodology](https://github.com/DFE-Digital/complete-conversions-transfers-changes/blob/main/CHANGELOG.md).
 
-## [Unreleased](https://github.com/DFE-Digital/find-information-about-schools-and-trusts/releases/tag/production-2026-11-13.7990...HEAD)
+## [Unreleased](https://github.com/DFE-Digital/find-information-about-schools-and-trusts/releases/tag/production-2026-12-02.7935...HEAD)
 
 ---
+## [Release-90][release-90] - 2026-12-16
+
+### Changed
+- 312521 : Display other tools and products on the Local Authorities landing page
+- 311249 : Search for a Local Authority
+- 311613 : Facelift - LA, Schools & Trusts - Apply the Local Authorities page facelift in line with the approved design
+- 320295 : Exclude non-la maintained schools from la api endpoint
+- 312521 : Display other tools and products on the Local Authorities landing page
+- 319622 : Api endpoint to return schools by local authority
+- 311572 : Display DfE contact details
+- 311605 : Change the Regions Group local authority lead
+- 317567 : Display the selected Local Authority record
+- 317568 : View school details supported by a Local Authority
+- 317570 :  View pupil numbers and capacity for schools supported by a Local Authority
+
+### Fixed
+- 320189 : Trust Pupil Numbers not correct
+- 319807 : Update date formats on pupil population table and find other instances
+- 319806 : Fix alignment on SEN table
+
+--
 ## [Release-89][release-89] - 2026-12-02
 
 ### Changed
