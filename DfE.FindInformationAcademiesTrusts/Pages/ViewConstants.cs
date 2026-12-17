@@ -90,7 +90,7 @@ public static class ViewConstants
         { "East Midlands", "RG.EM@education.gov.uk" },
         { "West Midlands", "RG.WM@education.gov.uk" },
         { "East of England", "RG.EE@education.gov.uk" },
-        { "LONDON", "RG.LONDON@education.gov.uk" },
+        { "London", "RG.LONDON@education.gov.uk" },
         { "South East", "RG.SE@education.gov.uk" },
         { "South West", "RG.SW@education.gov.uk" }
     };
