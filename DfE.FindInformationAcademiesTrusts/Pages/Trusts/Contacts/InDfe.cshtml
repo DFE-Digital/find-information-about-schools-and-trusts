@@ -58,7 +58,8 @@
             <li class="govuk-summary-card__action">
               <a class="govuk-link" asp-page="/Trusts/Contacts/Edit"
                  asp-route-role="@TrustContactRole.TrustRegulationLead" asp-route-uid="@Model.Uid"
-                 asp-route-referencenumber="@Model.ReferenceNumber">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.TrustRegulationLead.MapRoleToViewString())</span></a>
+                 asp-route-referencenumber="@Model.ReferenceNumber"
+                 asp-route-region="@Model.TrustSummary.Region">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.TrustRegulationLead.MapRoleToViewString())</span></a>
             </li>
             <li class="govuk-summary-card__action">
               <a class="govuk-link" asp-page="/Trusts/Contacts/Delete"

@@ -17,6 +17,8 @@ public class EditModel(IMediator mediator, IDataSourceService dataSourceService,
     : TrustsAreaModel(dataSourceService, trustService)
 {
     [BindProperty(SupportsGet = true)] public TrustContactRole Role { get; set; }
+    
+    [BindProperty(SupportsGet = true)] public string? Region { get; set; }
 
     [BindProperty]
     [BindRequired]
@@ -43,9 +45,18 @@ public class EditModel(IMediator mediator, IDataSourceService dataSourceService,
         var pageResult = await base.OnGetAsync();
         if (pageResult is NotFoundResult) return pageResult;
 
+        var region = ViewConstants.TrustRegulationLeadContacts.Keys
+            .FirstOrDefault(key => string.Equals(key, Region, StringComparison.OrdinalIgnoreCase)) ?? Region;
+
+        var trustRegulationLeadDefault = ViewConstants.TrustRegulationLeadContacts.TryGetValue(region ?? string.Empty, out var defaultContact)
+            ? defaultContact
+            : string.Empty;
+        
         var contact = await mediator.Send(new GetTrustContactQuery(int.Parse(Uid), Role));
-        Name = contact?.Name;
-        Email = contact?.Email;
+        Name = contact?.Name ?? $"{region} Directorate Support Team (default)";
+        Email = contact?.Email ?? trustRegulationLeadDefault;
+        
+
 
         return pageResult;
     }
