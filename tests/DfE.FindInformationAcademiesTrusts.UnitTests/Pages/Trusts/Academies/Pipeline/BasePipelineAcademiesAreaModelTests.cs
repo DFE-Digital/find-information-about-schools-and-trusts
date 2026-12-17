@@ -58,7 +58,7 @@ public abstract class BasePipelineAcademiesAreaModelTests<T> : BaseAcademiesArea
     public override async Task OnGetExportAsync_ShouldSanitizeTrustName_WhenTrustNameContainsIllegalCharacters()
     {
         // Arrange
-        var trustSummary = new TrustSummaryServiceModel(TrustUid, TrustReference,"Sample/Trust:Name?", "Multi-academy trust", 0);
+        var trustSummary = new TrustSummaryServiceModel(TrustUid, TrustReference,"Sample/Trust:Name?", "Multi-academy trust", 0, "Yorkshire and the Humber");
         var expectedBytes = new byte[] { 1, 2, 3 };
 
         MockTrustService.GetTrustSummaryAsync(TrustReference).Returns(trustSummary);

@@ -5,13 +5,16 @@
 
 @{
   Layout = "_TrustLayout";
+
+  var defaultName = $"{Model.TrustSummary.Region} Directorate Support Team (default)";
 }
 
 @section TrustPageMessage
 {
   @if (!string.IsNullOrWhiteSpace(TempData["ContactUpdatedMessage"] as string))
   {
-    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert"
+         aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
       <div class="govuk-notification-banner__header">
         <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
           Success
@@ -38,21 +41,28 @@
             @TrustContactRole.TrustRelationshipManager.MapRoleToViewString()
           </h3>
           <div class="govuk-summary-card__actions">
-            <a class="govuk-link" asp-page="/Trusts/Contacts/Edit" asp-route-role="@TrustContactRole.TrustRelationshipManager" asp-route-uid="@Model.Uid" asp-route-referencenumber="@Model.ReferenceNumber">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.TrustRelationshipManager.MapRoleToViewString())</span></a>
+            <a class="govuk-link" asp-page="/Trusts/Contacts/Edit"
+               asp-route-role="@TrustContactRole.TrustRelationshipManager" asp-route-uid="@Model.Uid"
+               asp-route-referencenumber="@Model.ReferenceNumber">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.TrustRelationshipManager.MapRoleToViewString())</span></a>
           </div>
         </div>
-        <partial name="Shared/Contact/_DisplayContact" model="(Model.TrustRelationshipManager?.Name, Model.TrustRelationshipManager?.Email)"/>
+        <partial name="Shared/Contact/_DisplayContact"
+                 model="(Model.TrustRelationshipManager?.Name, Model.TrustRelationshipManager?.Email)"/>
       </div>
       <div class="govuk-summary-card" data-testid="sfso-lead">
         <div class="govuk-summary-card__title-wrapper">
           <h3 class="govuk-summary-card__title">
-            @TrustContactRole.SfsoLead.MapRoleToViewString()
+            @TrustContactRole.TrustRegulationLead.MapRoleToViewString()
           </h3>
           <div class="govuk-summary-card__actions">
-            <a class="govuk-link" asp-page="/Trusts/Contacts/Edit" asp-route-role="@TrustContactRole.SfsoLead" asp-route-uid="@Model.Uid" asp-route-referencenumber="@Model.ReferenceNumber">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.SfsoLead.MapRoleToViewString())</span></a>
+            <a class="govuk-link" asp-page="/Trusts/Contacts/Edit"
+               asp-route-role="@TrustContactRole.TrustRegulationLead" asp-route-uid="@Model.Uid"
+               asp-route-referencenumber="@Model.ReferenceNumber"
+               asp-route-region="@Model.TrustSummary.Region">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.TrustRegulationLead.MapRoleToViewString())</span></a>
           </div>
         </div>
-        <partial name="Shared/Contact/_DisplayContact" model="(Model.SfsoLead?.Name, Model.SfsoLead?.Email)"/>
+        <partial name="Shared/Contact/_DisplayContact"
+                 model="(Model.TrustRegulationLead?.Name ?? defaultName, Model.TrustRegulationLead?.Email ?? Model.TrustRegulationLeadDefault)"/>
       </div>
     </section>
   </div>

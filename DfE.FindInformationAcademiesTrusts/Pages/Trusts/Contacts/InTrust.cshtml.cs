@@ -35,7 +35,7 @@ public class InTrustModel(IMediator mediator, IDataSourceService dataSourceServi
         var uid = int.Parse(Uid);
         var trustRelationshipManager =
             await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.TrustRelationshipManager));
-        var sfsoLead = await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.SfsoLead));
+        var trustRegulationLead = await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.TrustRegulationLead));
 
         var giasDataSource = await DataSourceService.GetAsync(Source.Gias);
         var mstrDataSource = await DataSourceService.GetAsync(Source.Mstr);
@@ -48,9 +48,9 @@ public class InTrustModel(IMediator mediator, IDataSourceService dataSourceServi
                         trustRelationshipManager?.LastModifiedByEmail),
                     TrustContactRole.TrustRelationshipManager.MapRoleToViewString()),
                 new DataSourceListEntry(
-                    new DataSourceServiceModel(Source.FiatDb, sfsoLead?.LastModifiedAtTime, null,
-                        sfsoLead?.LastModifiedByEmail),
-                    TrustContactRole.SfsoLead.MapRoleToViewString())
+                    new DataSourceServiceModel(Source.FiatDb, trustRegulationLead?.LastModifiedAtTime, null,
+                        trustRegulationLead?.LastModifiedByEmail),
+                    TrustContactRole.TrustRegulationLead.MapRoleToViewString())
             ]),
             new DataSourcePageListEntry(SubPageName, [
                 new DataSourceListEntry(giasDataSource, "Accounting officer name"),

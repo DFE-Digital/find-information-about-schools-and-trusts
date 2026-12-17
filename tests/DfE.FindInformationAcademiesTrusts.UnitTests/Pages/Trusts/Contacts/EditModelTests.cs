@@ -18,7 +18,7 @@ public class EditModelTests
     private readonly IMediator _mockMediator = Substitute.For<IMediator>();
     private readonly ITrustService _mockTrustService = Substitute.For<ITrustService>();
 
-    private readonly TrustSummaryServiceModel _fakeTrust = new("1234", "TR1234", "My Trust", "Multi-academy trust", 3);
+    private readonly TrustSummaryServiceModel _fakeTrust = new("1234", "TR1234", "My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber");
 
     public EditModelTests()
     {
@@ -26,14 +26,14 @@ public class EditModelTests
 
         _sut = new EditModel(_mockMediator, Substitute.For<IDataSourceService>(), _mockTrustService)
         {
-            Uid = "1234", ReferenceNumber = "TR1234", Role = TrustContactRole.SfsoLead,
+            Uid = "1234", ReferenceNumber = "TR1234", Role = TrustContactRole.TrustRegulationLead,
             Name = "New Name", Email = "new.name@education.gov.uk"
         };
     }
 
     [Theory]
     [InlineData(TrustContactRole.TrustRelationshipManager)]
-    [InlineData(TrustContactRole.SfsoLead)]
+    [InlineData(TrustContactRole.TrustRegulationLead)]
     public async Task OnGetAsync_loads_the_contact_for_the_role(TrustContactRole role)
     {
         _sut.Role = role;
@@ -69,16 +69,16 @@ public class EditModelTests
 
     [Theory]
     [InlineData(true, true,
-        "Changes made to the SFSO (Schools financial support and oversight) lead name and email were updated.")]
+        "Changes made to the Trust regulation lead name and email were updated.")]
     [InlineData(true, false,
-        "Changes made to the SFSO (Schools financial support and oversight) lead name were updated.")]
+        "Changes made to the Trust regulation lead name were updated.")]
     [InlineData(false, true,
-        "Changes made to the SFSO (Schools financial support and oversight) lead email were updated.")]
+        "Changes made to the Trust regulation lead email were updated.")]
     [InlineData(false, false, "")]
     public async Task OnPostAsync_updates_contact_and_redirects(bool nameUpdated, bool emailUpdated,
         string expectedMessage)
     {
-        _mockMediator.Send(new UpdateTrustContactCommand(1234, TrustContactRole.SfsoLead, "New Name",
+        _mockMediator.Send(new UpdateTrustContactCommand(1234, TrustContactRole.TrustRegulationLead, "New Name",
                 "new.name@education.gov.uk"))
             .Returns(new ContactUpdated(nameUpdated, emailUpdated));
 
@@ -111,6 +111,6 @@ public class EditModelTests
         _sut.PageMetadata.EntityName.Should().Be("My Trust");
         _sut.PageMetadata.PageName.Should().Be("Contacts");
         _sut.PageMetadata.SubPageName.Should()
-            .Be("Edit SFSO (Schools financial support and oversight) lead details");
+            .Be("Edit Trust regulation lead details");
     }
 }

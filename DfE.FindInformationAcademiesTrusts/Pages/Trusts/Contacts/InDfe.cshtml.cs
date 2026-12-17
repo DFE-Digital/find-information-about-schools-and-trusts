@@ -22,7 +22,8 @@ public class InDfeModel(IMediator mediator, IDataSourceService dataSourceService
         base.PageMetadata with { PageName = PageName, SubPageName = SubPageName };
 
     public TrustContact? TrustRelationshipManager { get; set; }
-    public TrustContact? SfsoLead { get; set; }
+    public TrustContact? TrustRegulationLead { get; set; }
+    public string? TrustRegulationLeadDefault { get; set; }
 
     public override async Task<IActionResult> OnGetAsync()
     {
@@ -32,7 +33,14 @@ public class InDfeModel(IMediator mediator, IDataSourceService dataSourceService
         var uid = int.Parse(Uid);
         TrustRelationshipManager =
             await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.TrustRelationshipManager));
-        SfsoLead = await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.SfsoLead));
+        
+        TrustRegulationLead = await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.TrustRegulationLead));
+
+        var trustRegion = TrustSummary.Region;
+        TrustRegulationLeadDefault = ViewConstants.TrustRegulationLeadContacts.TryGetValue(trustRegion, out var contact)
+            ? contact
+            : string.Empty;
+        
 
         var giasDataSource = await DataSourceService.GetAsync(Source.Gias);
         var mstrDataSource = await DataSourceService.GetAsync(Source.Mstr);
@@ -45,9 +53,9 @@ public class InDfeModel(IMediator mediator, IDataSourceService dataSourceService
                         TrustRelationshipManager?.LastModifiedByEmail),
                     TrustContactRole.TrustRelationshipManager.MapRoleToViewString()),
                 new DataSourceListEntry(
-                    new DataSourceServiceModel(Source.FiatDb, SfsoLead?.LastModifiedAtTime, null,
-                        SfsoLead?.LastModifiedByEmail),
-                    TrustContactRole.SfsoLead.MapRoleToViewString())
+                    new DataSourceServiceModel(Source.FiatDb, TrustRegulationLead?.LastModifiedAtTime, null,
+                        TrustRegulationLead?.LastModifiedByEmail),
+                    TrustContactRole.TrustRegulationLead.MapRoleToViewString())
             ]),
             new DataSourcePageListEntry(InTrustModel.SubPageName, [
                 new DataSourceListEntry(giasDataSource, "Accounting officer name"),

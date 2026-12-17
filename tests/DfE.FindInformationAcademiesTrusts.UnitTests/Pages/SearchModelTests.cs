@@ -17,7 +17,7 @@ public class SearchModelTests
     private readonly SearchModel _sut;
     private readonly ISearchService _mockSearchService;
 
-    private static readonly TrustSummaryServiceModel _fakeTrust = new("1234", "TR111","My Trust", "Multi-academy trust", 3);
+    private static readonly TrustSummaryServiceModel _fakeTrust = new("1234", "TR111","My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber");
     private static readonly SchoolSummaryServiceModel _fakeSchool = new(5678, "A school", "Community school", SchoolCategory.LaMaintainedSchool);
 
     private ITrustService _mockTrustService = Substitute.For<ITrustService>();

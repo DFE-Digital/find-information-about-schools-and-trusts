@@ -57,7 +57,7 @@ public abstract class BaseFiatDbTest : IDisposable
                 Name = "Other SfsoLead",
                 Email = "other.SfsoLead@education.gov.uk",
                 Uid = 42,
-                Role = TrustContactRole.SfsoLead
+                Role = TrustContactRole.TrustRegulationLead
             }
         );
 

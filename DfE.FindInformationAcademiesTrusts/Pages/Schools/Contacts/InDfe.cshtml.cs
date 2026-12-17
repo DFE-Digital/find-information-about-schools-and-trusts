@@ -53,9 +53,9 @@ public class InDfeModel(
                         null, Contacts.TrustRelationshipManager?.LastModifiedByEmail),
                     TrustContactRole.TrustRelationshipManager.MapRoleToViewString()),
                 new DataSourceListEntry(
-                    new DataSourceServiceModel(Source.FiatDb, Contacts.SfsoLead?.LastModifiedAtTime, null,
-                        Contacts.SfsoLead?.LastModifiedByEmail),
-                    TrustContactRole.SfsoLead.MapRoleToViewString())
+                    new DataSourceServiceModel(Source.FiatDb, Contacts.TrustRegulationLead?.LastModifiedAtTime, null,
+                        Contacts.TrustRegulationLead?.LastModifiedByEmail),
+                    TrustContactRole.TrustRegulationLead.MapRoleToViewString())
             ]
             :
             [

@@ -5,4 +5,4 @@ namespace DfE.FindInformationAcademiesTrusts.Application.ContactCommands.Models;
 public record SchoolDfeContacts(
     SchoolContact? RegionsGroupLocalAuthorityLead,
     TrustContact? TrustRelationshipManager,
-    TrustContact? SfsoLead);
+    TrustContact? TrustRegulationLead);

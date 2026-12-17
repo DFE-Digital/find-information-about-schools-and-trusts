@@ -30,7 +30,7 @@ public class InSchoolModelTests : BaseSchoolPageTests<InSchoolModel>
         _mockSchoolRepository.GetSchoolContactsAsync(Arg.Any<int>()).Returns(_headTeacher);
         _mockMediator.Send(Arg.Any<GetSchoolDfeContactsQuery>()).Returns(new SchoolDfeContacts(null, null, null));
         MockTrustService.GetTrustSummaryAsync(AcademyUrn)
-            .Returns(new TrustSummaryServiceModel("4321", "TR4321", "Some Trust", "Multi-academy trust", 1));
+            .Returns(new TrustSummaryServiceModel("4321", "TR4321", "Some Trust", "Multi-academy trust", 1, "Yorkshire and the Humber"));
 
         Sut = new InSchoolModel(_mockMediator, _mockSchoolRepository, MockDataSourceService, _mockFeatureManager,
             MockSchoolService, MockTrustService, MockSchoolNavMenu) { Urn = SchoolUrn, LaCode = LaCode };
@@ -139,7 +139,7 @@ public class InSchoolModelTests : BaseSchoolPageTests<InSchoolModel>
         Sut.DataSourcesPerPage.Should().BeEquivalentTo([
             new DataSourcePageListEntry("In DfE", [
                 new DataSourceListEntry(EmptyContactDataSource, "Trust relationship manager"),
-                new DataSourceListEntry(EmptyContactDataSource, "SFSO (Schools financial support and oversight) lead")
+                new DataSourceListEntry(EmptyContactDataSource, "Trust regulation lead")
             ]),
             new DataSourcePageListEntry("In this academy",
                 [new DataSourceListEntry(Mocks.MockDataSourceService.Gias, "Head teacher name")])

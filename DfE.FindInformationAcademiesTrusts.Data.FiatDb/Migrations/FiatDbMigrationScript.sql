@@ -469,3 +469,28 @@ GO
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261216151016_DeleteSfsoContacts'
+)
+BEGIN
+    DELETE FROM [Contacts] WHERE Role = 'SfsoLead'
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261216151016_DeleteSfsoContacts'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261216151016_DeleteSfsoContacts', N'8.0.22');
+END;
+GO
+
+COMMIT;
+GO
+

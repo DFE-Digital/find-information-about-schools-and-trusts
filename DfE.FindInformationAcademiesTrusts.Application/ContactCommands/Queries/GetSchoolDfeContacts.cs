@@ -33,10 +33,10 @@ public class GetSchoolDfeContacts
 
             var trustRelationshipManager = await trustContactRepository.GetTrustContactAsync(trustUid,
                 TrustContactRole.TrustRelationshipManager, cancellationToken);
-            var sfsoLead =
-                await trustContactRepository.GetTrustContactAsync(trustUid, TrustContactRole.SfsoLead, cancellationToken);
+            var trustRegulationLead =
+                await trustContactRepository.GetTrustContactAsync(trustUid, TrustContactRole.TrustRegulationLead, cancellationToken);
 
-            return new SchoolDfeContacts(regionsGroupLocalAuthorityLead, trustRelationshipManager, sfsoLead);
+            return new SchoolDfeContacts(regionsGroupLocalAuthorityLead, trustRelationshipManager, trustRegulationLead);
         }
     }
 }

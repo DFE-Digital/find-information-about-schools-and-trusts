@@ -9,7 +9,7 @@ public static class ContactRoleExtensions
         return role switch
         {
             TrustContactRole.TrustRelationshipManager => "Trust relationship manager",
-            TrustContactRole.SfsoLead => "SFSO (Schools financial support and oversight) lead",
+            TrustContactRole.TrustRegulationLead => "Trust regulation lead",
             _ => throw new ArgumentOutOfRangeException(nameof(role))
         };
     }

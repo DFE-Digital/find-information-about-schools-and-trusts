@@ -18,7 +18,7 @@ public class GetContactQueriesTests
         { Uid = 1234, Role = TrustContactRole.TrustRelationshipManager, Name = "TRM", Email = "trm@test.com" };
 
     private readonly TrustContact _sfsoLead = new()
-        { Uid = 1234, Role = TrustContactRole.SfsoLead, Name = "SFSO", Email = "sfso@test.com" };
+        { Uid = 1234, Role = TrustContactRole.TrustRegulationLead, Name = "SFSO", Email = "sfso@test.com" };
 
     public GetContactQueriesTests()
     {
@@ -29,7 +29,7 @@ public class GetContactQueriesTests
                 TrustContactRole.TrustRelationshipManager, It.IsAny<CancellationToken>()))
             .ReturnsAsync(_trustRelationshipManager);
         _mockTrustContactRepository.Setup(repo =>
-                repo.GetTrustContactAsync(1234, TrustContactRole.SfsoLead, It.IsAny<CancellationToken>()))
+                repo.GetTrustContactAsync(1234, TrustContactRole.TrustRegulationLead, It.IsAny<CancellationToken>()))
             .ReturnsAsync(_sfsoLead);
     }
 
@@ -38,7 +38,7 @@ public class GetContactQueriesTests
     {
         var handler = new GetTrustContact.GetTrustContactQueryHandler(_mockTrustContactRepository.Object);
 
-        var result = await handler.Handle(new GetTrustContactQuery(1234, TrustContactRole.SfsoLead),
+        var result = await handler.Handle(new GetTrustContactQuery(1234, TrustContactRole.TrustRegulationLead),
             CancellationToken.None);
 
         Assert.Same(_sfsoLead, result);
@@ -49,7 +49,7 @@ public class GetContactQueriesTests
     {
         var handler = new GetTrustContact.GetTrustContactQueryHandler(_mockTrustContactRepository.Object);
 
-        var result = await handler.Handle(new GetTrustContactQuery(9999, TrustContactRole.SfsoLead),
+        var result = await handler.Handle(new GetTrustContactQuery(9999, TrustContactRole.TrustRegulationLead),
             CancellationToken.None);
 
         Assert.Null(result);
@@ -77,7 +77,7 @@ public class GetContactQueriesTests
 
         Assert.Same(_regionsGroupLocalAuthorityLead, result.RegionsGroupLocalAuthorityLead);
         Assert.Same(_trustRelationshipManager, result.TrustRelationshipManager);
-        Assert.Same(_sfsoLead, result.SfsoLead);
+        Assert.Same(_sfsoLead, result.TrustRegulationLead);
     }
 
     [Fact]
@@ -90,7 +90,7 @@ public class GetContactQueriesTests
 
         Assert.Same(_regionsGroupLocalAuthorityLead, result.RegionsGroupLocalAuthorityLead);
         Assert.Null(result.TrustRelationshipManager);
-        Assert.Null(result.SfsoLead);
+        Assert.Null(result.TrustRegulationLead);
         _mockTrustContactRepository.Verify(repo => repo.GetTrustContactAsync(It.IsAny<int>(),
             It.IsAny<TrustContactRole>(), It.IsAny<CancellationToken>()), Times.Never);
     }

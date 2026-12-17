@@ -92,7 +92,7 @@ public abstract class BaseSchoolPageTests<T> where T : SchoolAreaModel
     public async Task OnGetAsync_if_school_is_an_academy_should_get_trust_summary()
     {
         MockTrustService.GetTrustSummaryAsync(DummyAcademySummary.Urn)
-            .Returns(new TrustSummaryServiceModel("TRUST", "TR1234","Cool trust", "Multi-academy trust", 1));
+            .Returns(new TrustSummaryServiceModel("TRUST", "TR1234","Cool trust", "Multi-academy trust", 1, "Yorkshire and the Humber"));
 
         Sut.Urn = DummyAcademySummary.Urn;
 

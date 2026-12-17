@@ -23,7 +23,7 @@ public class AcademiesExportServiceTests
         _mockTrustService = Substitute.For<ITrustService>();
         _mockAcademyService = Substitute.For<IAcademyService>();
 
-        var trustSummary = new TrustSummaryServiceModel("1", "TR1234","Sample Trust", "Multi-academy trust", 1);
+        var trustSummary = new TrustSummaryServiceModel("1", "TR1234","Sample Trust", "Multi-academy trust", 1, "Yorkshire and the Humber");
 
         _mockTrustService.GetTrustSummaryAsync(trustReferenceNumber).Returns(trustSummary);
 

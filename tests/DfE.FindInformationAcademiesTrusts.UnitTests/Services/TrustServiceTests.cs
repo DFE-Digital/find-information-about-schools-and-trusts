@@ -57,7 +57,7 @@ public class TrustServiceTests
         var uid = "1234";
         var referencenumber = "TR1234";
         var key = $"{nameof(TrustService)}:{referencenumber}";
-        var cachedResult = new TrustSummaryServiceModel(uid, referencenumber, "My Trust", "Multi-academy trust", 3);
+        var cachedResult = new TrustSummaryServiceModel(uid, referencenumber, "My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber");
         _mockMemoryCache.AddMockCacheEntry(key, cachedResult);
 
         var result = await _sut.GetTrustSummaryAsync(referencenumber);
@@ -80,44 +80,42 @@ public class TrustServiceTests
     }
 
     [Theory]
-    [InlineData("2806", "TR2806", "My Trust", "Multi-academy trust", 3)]
-    [InlineData("9008", "TR9008", "Another Trust", "Single-academy trust", 1)]
-    [InlineData("9008", "TR9008", "Trust with no academies", "Multi-academy trust", 0)]
+    [InlineData("2806", "TR2806", "My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber")]
+    [InlineData("9008", "TR9008", "Another Trust", "Single-academy trust", 1, "East Midlands")]
+    [InlineData("9008", "TR9008", "Trust with no academies", "Multi-academy trust", 0, "South West")]
     public async Task GetTrustSummaryAsync_should_return_trustSummary_if_found(string uid, string referenceNumber,
-        string name, string type, int numAcademies)
+        string name, string type, int numAcademies, string region)
     {
-        // _mockTrustRepository.GetTrustSummaryAsync(referenceNumber)!
-        //     .Returns(new TrustSummary(name, type, uid, referenceNumber));
         _mockTrustOverviewProvider.GetTrustByReferenceNumber(referenceNumber).Returns(new TrustDto
         {
             GroupUid = uid,
             Name = name,
             ReferenceNumber = referenceNumber,
-            Type = new NameAndCodeDto { Name = type }
+            Type = new NameAndCodeDto { Name = type },
+            Gor = region
         });
         _mockTrustOverviewProvider.GetEstablishmentsInTrustCount(referenceNumber).Returns(numAcademies);
 
         var result = await _sut.GetTrustSummaryAsync(referenceNumber);
-        result.Should().BeEquivalentTo(new TrustSummaryServiceModel(uid, referenceNumber, name, type, numAcademies));
+        result.Should().BeEquivalentTo(new TrustSummaryServiceModel(uid, referenceNumber, name, type, numAcademies, region));
     }
 
     [Theory]
-    [InlineData("2806", "TR2806", "My Trust", "Multi-academy trust", 3)]
-    [InlineData("9008", "TR9008", "Another Trust", "Single-academy trust", 1)]
-    [InlineData("9008", "TR9008", "Trust with no academies", "Multi-academy trust", 0)]
+    [InlineData("2806", "TR2806", "My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber")]
+    [InlineData("9008", "TR9008", "Another Trust", "Single-academy trust", 1, "London")]
+    [InlineData("9008", "TR9008", "Trust with no academies", "Multi-academy trust", 0, "North East")]
     public async Task GetTrustSummaryAsync_uncached_should_cache_result(string uid, string referenceNumber,
-        string name, string type, int numAcademies)
+        string name, string type, int numAcademies, string region)
     {
         var key = $"{nameof(TrustService)}:{referenceNumber}";
 
-        // _mockTrustRepository.GetTrustSummaryAsync(referenceNumber)!
-        //     .Returns(new TrustSummary(name, type, uid, referenceNumber));
         _mockTrustOverviewProvider.GetTrustByReferenceNumber(referenceNumber).Returns(new TrustDto
         {
             GroupUid = uid,
             Name = name,
             ReferenceNumber = referenceNumber,
-            Type = new NameAndCodeDto { Name = type }
+            Type = new NameAndCodeDto { Name = type },
+            Gor = region
         });
         _mockTrustOverviewProvider.GetEstablishmentsInTrustCount(referenceNumber).Returns(numAcademies);
 
@@ -128,7 +126,7 @@ public class TrustServiceTests
         var cachedEntry = _mockMemoryCache.MockCacheEntries[key];
 
         cachedEntry.Value.Should()
-            .BeEquivalentTo(new TrustSummaryServiceModel(uid, referenceNumber, name, type, numAcademies));
+            .BeEquivalentTo(new TrustSummaryServiceModel(uid, referenceNumber, name, type, numAcademies, region));
         cachedEntry.SlidingExpiration.Should().Be(TimeSpan.FromMinutes(10));
     }
 
@@ -453,16 +451,17 @@ public class TrustServiceTests
     }
 
     [Theory]
-    [InlineData(123, "2806", "TR2806", "My Trust", "Multi-academy trust", 3)]
+    [InlineData(123, "2806", "TR2806", "My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber")]
     public async Task GetTrustSummaryAsync_should_return_trust_summary_if_found(int urn, string uid,
-        string referenceNumber, string name, string type, int numAcademies)
+        string referenceNumber, string name, string type, int numAcademies, string region)
     {
         _mockTrustOverviewProvider.GetEstablishmentTrust(urn).Returns(new TrustDto
         {
             GroupUid = uid,
             Name = name,
             ReferenceNumber = referenceNumber,
-            Type = new NameAndCodeDto { Name = type }
+            Type = new NameAndCodeDto { Name = type },
+            Gor = region
         });
 
         _mockTrustOverviewProvider.GetTrustByReferenceNumber(referenceNumber).Returns(new TrustDto
@@ -470,12 +469,13 @@ public class TrustServiceTests
             GroupUid = uid,
             Name = name,
             ReferenceNumber = referenceNumber,
-            Type = new NameAndCodeDto { Name = type }
+            Type = new NameAndCodeDto { Name = type },
+            Gor = region
         });
         _mockTrustOverviewProvider.GetEstablishmentsInTrustCount(referenceNumber).Returns(numAcademies);
     
         var result = await _sut.GetTrustSummaryAsync(referenceNumber);
-        result.Should().BeEquivalentTo(new TrustSummaryServiceModel(uid, referenceNumber, name, type, numAcademies));
+        result.Should().BeEquivalentTo(new TrustSummaryServiceModel(uid, referenceNumber, name, type, numAcademies, region));
     }
 
     private void CreateGovernor(string trn, params Governor[] governors)

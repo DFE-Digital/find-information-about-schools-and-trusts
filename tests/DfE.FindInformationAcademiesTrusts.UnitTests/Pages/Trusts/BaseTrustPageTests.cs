@@ -45,12 +45,12 @@ public abstract class BaseTrustPageTests<T> where T : TrustsAreaModel
 
     protected const string TrustUid = "1234";
     protected const string TrustReference = "TR5678";
-    protected readonly TrustSummaryServiceModel DummyTrustSummary = new(TrustUid, TrustReference,"My Trust", "Multi-academy trust", 3);
+    protected readonly TrustSummaryServiceModel DummyTrustSummary = new(TrustUid, TrustReference,"My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber");
 
     private const string EmptyTrustUid = "";
 
     protected readonly TrustSummaryServiceModel DummyTrustSummaryEmptyUid =
-        new(EmptyTrustUid, TrustReference,"My Trust", "Multi-academy trust", 3);
+        new(EmptyTrustUid, TrustReference,"My Trust", "Multi-academy trust", 3, "Yorkshire and the Humber");
 
     protected BaseTrustPageTests()
     {
