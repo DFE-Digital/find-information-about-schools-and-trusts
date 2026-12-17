@@ -37,8 +37,8 @@ public class InDfeModel(IMediator mediator, IDataSourceService dataSourceService
         TrustRegulationLead = await mediator.Send(new GetTrustContactQuery(uid, TrustContactRole.TrustRegulationLead));
 
         var trustRegion = TrustSummary.Region;
-        TrustRegulationLeadDefault = ViewConstants.TrustRegulationLeadContacts.ContainsKey(trustRegion)
-            ? ViewConstants.TrustRegulationLeadContacts[trustRegion]
+        TrustRegulationLeadDefault = ViewConstants.TrustRegulationLeadContacts.TryGetValue(trustRegion, out var contact)
+            ? contact
             : string.Empty;
         
 
