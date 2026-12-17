@@ -1,0 +1,12 @@
+@page "/trusts/contacts/delete"
+@model DeleteModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Are you sure you want to delete this contact?";
+    var cancelUrl = Url.Page("/Trusts/Contacts/InDfe", new { uid = Model.Uid, referencenumber = Model.ReferenceNumber })!;
+}
+
+<partial name="Trusts/_TrustBanner" model="@Model"/>
+
+
