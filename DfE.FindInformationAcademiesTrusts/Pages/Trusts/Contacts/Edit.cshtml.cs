@@ -56,8 +56,6 @@ public class EditModel(IMediator mediator, IDataSourceService dataSourceService,
         Name = contact?.Name ?? $"{region} Directorate Support Team (default)";
         Email = contact?.Email ?? trustRegulationLeadDefault;
         
-
-
         return pageResult;
     }
 
