@@ -7,6 +7,8 @@
   Layout = "_TrustLayout";
 
   var defaultName = $"{Model.TrustSummary.Region} Directorate Support Team (default)";
+
+  var isDefault = string.IsNullOrWhiteSpace(Model.TrustRegulationLead?.Name) && string.IsNullOrWhiteSpace(Model.TrustRegulationLead?.Email);
 }
 
 @section TrustPageMessage
@@ -79,16 +81,21 @@
                  asp-route-referencenumber="@Model.ReferenceNumber"
                  asp-route-region="@Model.TrustSummary.Region">Change<span class="govuk-visually-hidden"> details of this contact (@TrustContactRole.TrustRegulationLead.MapRoleToViewString())</span></a>
             </li>
-            <li class="govuk-summary-card__action">
-              <a class="govuk-link" asp-page="/Trusts/Contacts/Delete"
-                 asp-route-role="@TrustContactRole.TrustRegulationLead" asp-route-uid="@Model.Uid"
-                 asp-route-referencenumber="@Model.ReferenceNumber"
-                 asp-route-region="@Model.TrustSummary.Region">Delete<span class="govuk-visually-hidden"> this contact (@TrustContactRole.TrustRegulationLead.MapRoleToViewString())</span></a>
-            </li>
+            @if (!isDefault)
+            {
+              <li class="govuk-summary-card__action">
+                <a class="govuk-link" asp-page="/Trusts/Contacts/Delete"
+                   asp-route-role="@TrustContactRole.TrustRegulationLead" asp-route-uid="@Model.Uid"
+                   asp-route-referencenumber="@Model.ReferenceNumber"
+                   asp-route-region="@Model.TrustSummary.Region">Delete<span class="govuk-visually-hidden"> this contact (@TrustContactRole.TrustRegulationLead.MapRoleToViewString())</span></a>
+              </li>
+            }
           </ul>
         </div>
+        
+        @* if null or whitespace show default *@
         <partial name="Shared/Contact/_DisplayContact"
-                 model="(Model.TrustRegulationLead?.Name ?? defaultName, Model.TrustRegulationLead?.Email ?? Model.TrustRegulationLeadDefault)"/>
+                 model="(isDefault ? defaultName : Model.TrustRegulationLead?.Name, isDefault ? Model.TrustRegulationLeadDefault : Model.TrustRegulationLead?.Email)"/>
       </div>
     </section>
   </div>
