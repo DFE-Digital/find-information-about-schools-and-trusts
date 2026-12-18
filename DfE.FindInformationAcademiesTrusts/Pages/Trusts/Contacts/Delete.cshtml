@@ -5,11 +5,7 @@
     Layout = "_Layout";
     ViewData["Title"] = "Are you sure you want to delete this contact?";
     var cancelUrl = Url.Page("/Trusts/Contacts/InDfe", new { uid = Model.Uid, referencenumber = Model.ReferenceNumber })!;
-    //
-    // var name = "Linzi";
-    // var email = "email@example.com";
-    
-    // var defaultEmail = "default@example.com";
+
     var defaultName = $"{Model.Region} Directorate Support Team (default)";
 }
 
